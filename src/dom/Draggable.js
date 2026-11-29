@@ -101,17 +101,19 @@ export class Draggable extends Evented {
 	}
 
 	_onDown(e) {
-		this._moved = false;
-
-
 		const pointers = PointerEvents.getPointers().length;
 		if (pointers > 1) {
 			// Finish dragging to avoid conflict with touchZoom
 			if (Draggable._dragging === this) {
 				this.finishDrag();
 			}
+			// a second pointer makes this a pinch rather than a tap, so count it as moved to cancel the click that
+			// browsers (like iOS Safari) may fire after it
+			this._moved = true;
 			return;
 		}
+
+		this._moved = false;
 
 		// Shift-drag draws a box to zoom to, unless box zoom is disabled
 		const boxZoom = e.shiftKey && this._element.closest('.maplair-container')?.classList.contains('maplair-box-zoom');
