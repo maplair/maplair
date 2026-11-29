@@ -14,6 +14,22 @@ Maplair Changelog
 * Web components: maps built from HTML, without JavaScript, with custom elements like `<maplair-map>`, `<maplair-tile-layer>`, `<maplair-marker>`, `<maplair-popup>`, `<maplair-geojson>` and `<maplair-layers-control>`, for all layers, popups, tooltips, icons and controls (`maplair/elements`, or `dist/maplair-elements.js` for script tags); attributes are the options in kebab-case and update the map when changed, events are dispatched as `maplair-click` etc., `<maplair-map name pick>` is a form field picking a location; see the tutorial "Maps in HTML with Web Components" and [WEB-COMPONENTS.md](WEB-COMPONENTS.md)
 * `dist/custom-elements.json`, a Custom Elements Manifest, and `HTMLElementTagNameMap` types of the elements
 
+### Leaflet, since 4.8.0
+
+Ported from Leaflet (changes without author notice are by [@mourner](https://github.com/mourner))
+
+#### 🐞 Bugfixes
+
+* Don't fire a click after a pinch zoom on iOS, fixing https://github.com/Leaflet/Leaflet/issues/10629
+
+#### 📝 Docs
+
+* `remove()` keeps the layer in its layer groups, fixing https://github.com/Leaflet/Leaflet/issues/9209
+
+#### 🧪 Tests
+
+* Negative `pad()` ratios of bounds by [@BernardAgr](https://github.com/BernardAgr) in https://github.com/Leaflet/Leaflet/pull/10626
+
 ## 4.8.0 (2026-11-23)
 
 ### Maplair
