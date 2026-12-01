@@ -27,8 +27,8 @@
     "playwright": "^1.64.1",
     "typescript": "^6.0.3",
     "ui-event-simulator": "^2.0.0",
-    "vite-plus": "1.4.0",
-    "vitest": "5.0.5",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1",
     "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@12.14.0",
