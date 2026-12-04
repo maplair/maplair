@@ -67,7 +67,31 @@ function retinaLevel() {
  * headers. Requests of tiles that are no longer needed (e.g. after panning or zooming
  * away) are aborted. Cross-origin tile servers have to allow such requests with
  * [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) headers.
+ * @property {TileLoader|null} [loadTile=null] If set, the tiles are loaded by this function
+ * instead of from the URL template, e.g. from a [PMTiles](https://github.com/protomaps/PMTiles)
+ * archive (see the [example](#tilelayer)). It is called with the
+ * coordinates `{x, y, z}` of the tile as in the URL template (with `zoomOffset`, `zoomReverse`
+ * and `tms` applied) and an `AbortSignal`, aborted when the tile is no longer needed, and resolves
+ * to the image data (a `Blob`, `ArrayBuffer` or typed array), or to `null`/`undefined` for an
+ * empty tile; a rejection fires `tileerror`.
  * @extends GridLayerOptions
+ */
+
+/**
+ * The coordinates of a tile as in the [URL template](#tilelayer): the zoom with `zoomOffset` and
+ * `zoomReverse` applied, `y` inverted with `tms`.
+ * @typedef {object} TileCoords
+ * @property {number} x
+ * @property {number} y
+ * @property {number} z
+ */
+
+/**
+ * A function loading the image of a tile, see the `loadTile` option of `TileLayer`.
+ * @callback TileLoader
+ * @param {TileCoords} coords
+ * @param {AbortSignal} signal Aborted when the tile is no longer needed.
+ * @returns {Promise<Blob|BufferSource|null|undefined>}
  */
 
 /**
@@ -97,6 +121,21 @@ function retinaLevel() {
  * Layers extending `TileLayer` might reimplement the [`getTileUrl()`](#tilelayer-gettileurl)
  * method.
  *
+ * ### Custom tile sources
+ *
+ * With the `loadTile` option, the tiles are loaded by a function instead of from a URL, e.g. from
+ * a [PMTiles](https://github.com/protomaps/PMTiles) archive:
+ *
+ * ```js
+ * import {PMTiles} from 'pmtiles';
+ * const archive = new PMTiles('https://example.com/basemap.pmtiles');
+ * new TileLayer(null, {
+ * 	async loadTile({x, y, z}, signal) {
+ * 		return (await archive.getZxy(z, x, y, signal))?.data;
+ * 	}
+ * }).addTo(map);
+ * ```
+ *
  * @example
  * ```js
  * new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png?{foo}', {foo: 'bar', attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
@@ -117,14 +156,14 @@ export class TileLayer extends GridLayer {
 		detectRetina: false,
 		crossOrigin: false,
 		referrerPolicy: 'strict-origin-when-cross-origin',
-		fetchOptions: null
-
+		fetchOptions: null,
+		loadTile: null
 	};
 
 	/**
 	 * Instantiates a tile layer object given a [URL template](#tilelayer) and optionally an
 	 * options object.
-	 * @param {string} url The URL template.
+	 * @param {string|null} url The URL template, `null` with the `loadTile` option.
 	 * @param {TileLayerOptions & Record<string, unknown>} [options] The options, and the values
 	 * of custom keys of the URL template.
 	 */
@@ -267,35 +306,66 @@ export class TileLayer extends GridLayer {
 		// https://www.w3.org/TR/html-aria/#el-img-empty-alt
 		tile.alt = '';
 
-		const url = this.getTileUrl(coords);
-		if (this.options.fetchOptions) {
-			this._fetchTile(tile, url, done);
+		if (this.options.loadTile) {
+			this._fetchTile(tile, done, signal => this._loadTile(coords, signal));
+		} else if (this.options.fetchOptions) {
+			const url = this.getTileUrl(coords);
+			this._fetchTile(tile, done, signal => this._fetchUrl(url, signal));
 		} else {
-			tile.src = url;
+			tile.src = this.getTileUrl(coords);
 		}
 
 		return tile;
 	}
 
-	// Loads the tile image with `fetch()`, see the `fetchOptions` option.
-	_fetchTile(tile, url, done) {
-		const controller = new AbortController(),
-		options = {signal: controller.signal, ...this.options.fetchOptions};
+	// Fetches the image of a tile, see the `fetchOptions` option.
+	async _fetchUrl(url, signal) {
+		const options = {signal, ...this.options.fetchOptions};
 		if (typeof this.options.referrerPolicy === 'string') {
 			options.referrerPolicy ??= this.options.referrerPolicy;
 		}
+		const response = await fetch(url, options);
+		if (!response.ok) {
+			throw new Error(`Failed to load the tile ${url}: HTTP ${response.status}`);
+		}
+		return response.blob();
+	}
+
+	// Loads the image of a tile with the `loadTile` option.
+	async _loadTile(coords, signal) {
+		const data = await this.options.loadTile(this._getTileCoords(coords), signal);
+		return data == null || data instanceof Blob ? data : new Blob([data]);
+	}
+
+	// Returns the coordinates of a tile as used in the URL template, see `TileCoords`.
+	_getTileCoords(coords) {
+		const z = coords.z ?? this._tileZoom;
+		let y = coords.y;
+		if (this.options.tms) {
+			const worldBounds = this._map?.getPixelWorldBounds(z);
+			if (worldBounds) {
+				y = this._pxBoundsToTileRange(worldBounds).max.y - y;
+			}
+		}
+		return {x: coords.x, y, z: this._getZoomForUrl(z)};
+	}
+
+	// Loads the tile image with `load(signal) → Promise<Blob|null|undefined>`, which is aborted when
+	// the tile is no longer needed, see `_abortTileFetch()`.
+	_fetchTile(tile, done, load) {
+		const controller = new AbortController();
 
 		this._tileFetches ??= new Map();
 		this._tileFetches.set(tile, controller);
 
-		fetch(url, options)
-			.then((response) => {
-				if (!response.ok) {
-					throw new Error(`Failed to load the tile ${url}: HTTP ${response.status}`);
-				}
-				return response.blob();
-			})
+		load(controller.signal)
 			.then((blob) => {
+				if (controller.signal.aborted) { return; }
+				if (blob == null) {
+					// an empty tile
+					done(null, tile);
+					return;
+				}
 				// revoked in `_tileOnLoad()`
 				tile.src = URL.createObjectURL(blob);
 			})

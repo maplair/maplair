@@ -847,6 +847,8 @@ the vector tile layer (52) returning all features of the tile under the point.
 
 ## 54. Raster tiles from a custom source
 
+**Status:** implemented: `TileLayer` option `loadTile({x, y, z}, signal) → Promise<Blob|BufferSource|null>`.
+
 Effort: small
 
 The basemap `https://static.avalanche.report/albina-basemap.pmtiles` is a raster
