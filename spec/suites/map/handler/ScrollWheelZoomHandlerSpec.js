@@ -177,4 +177,26 @@ describe('ScrollWheelZoomHandler', () => {
 		vi.advanceTimersByTime(100);
 		expect(map.getZoom()).to.be.greaterThan(zoom2);
 	});
+
+	it('waits wheelDebounceTime after being disabled and enabled during a wheel gesture', () => {
+		vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout', 'Date'], now: 1e6});
+		const zoom = map.getZoom();
+		const zoomend = vi.fn();
+		map.on('zoomend', zoomend);
+
+		UIEventSimulator.fire('wheel', container, scrollIn);
+		map.scrollWheelZoom.disable();
+		vi.advanceTimersByTime(1000);
+		map.scrollWheelZoom.enable();
+		expect(map.getZoom()).to.equal(zoom);
+
+		UIEventSimulator.fire('wheel', container, scrollIn);
+		vi.advanceTimersByTime(0);
+		expect(zoomend).not.toHaveBeenCalled();
+
+		vi.advanceTimersByTime(map.options.wheelDebounceTime);
+		expect(zoomend).toHaveBeenCalledOnce();
+		expect(map.getZoom()).to.be.greaterThan(zoom);
+	});
+
 });

@@ -74,6 +74,8 @@ export class ScrollWheelZoomHandler extends Handler {
 		clearTimeout(this._timer);
 		this._endPinch();
 		this._endPan();
+		// the cleared timer won't reach _performZoom, so start the next wheel gesture with a fresh debounce
+		this._startTime = null;
 	}
 
 	_onWheelScroll(e) {
