@@ -333,12 +333,12 @@ const mapRotationMethods = {
 		this._sizeChanged = true;
 		this._lastCenter = null;
 
-		const newSize = this.getSize(),
-		oldCenter = oldSize.divideBy(2).round(),
+		const newSize = this.getSize();
+		if (newSize.equals(oldSize)) { return this; }
+
+		const oldCenter = oldSize.divideBy(2).round(),
 		newCenter = newSize.divideBy(2).round(),
 		offset = oldCenter.subtract(newCenter);
-
-		if (!offset.x && !offset.y) { return this; }
 
 		if (options.animate && options.pan) {
 			this.panBy(this._rotateToContainer(offset));

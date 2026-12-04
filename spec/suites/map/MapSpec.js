@@ -1580,6 +1580,19 @@ describe('Map', () => {
 			expect(spy).toHaveBeenCalled();
 		});
 
+		it('emits resize, move and moveend events if the size has changed without moving the center pixel', () => {
+			const resize = vi.fn(), move = vi.fn(), moveend = vi.fn();
+			map.on({resize, move, moveend});
+
+			container.style.width = `${origWidth - 1}px`;
+			map.invalidateSize();
+
+			expect(resize).toHaveBeenCalledOnce();
+			expect(resize.mock.calls[0][0].newSize.x).to.equal(origWidth - 1);
+			expect(move).toHaveBeenCalledOnce();
+			expect(moveend).toHaveBeenCalledOnce();
+		});
+
 		it('debounces the moveend event if the debounceMoveend option is given', () => {
 			const spy = vi.fn();
 			map.on('moveend', spy);
