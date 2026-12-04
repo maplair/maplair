@@ -170,6 +170,8 @@ const layerTooltipMethods = {
 			events.click = this._openTooltip;
 			// layer elements can be recreated on every add
 			events.add = this._toggleFocusListeners;
+			// layers added to or removed from a group
+			events.layeradd = events.layerremove = this._onGroupLayerChange;
 			if (this._map) {
 				this._toggleFocusListeners(!remove);
 			}
@@ -253,14 +255,19 @@ const layerTooltipMethods = {
 
 	// also the `add` listener, so any truthy argument adds
 	_toggleFocusListeners(add) {
-		if (this.getElement) {
-			this._addFocusListenersOnLayer(this, !add);
-		} else if (this.eachLayer) {
-			this.eachLayer(layer => this._addFocusListenersOnLayer(layer, !add), this);
-		}
+		this._addFocusListenersOnLayer(this, !add);
+	},
+
+	_onGroupLayerChange({type, layer}) {
+		const removed = type === 'layerremove';
+		// like the other focus listeners, only while the group is on the map, where the tooltip can open
+		if (removed || this._map) { this._addFocusListenersOnLayer(layer, removed); }
+		if (removed && this._tooltip?._source === layer) { this.closeTooltip(); }
 	},
 
 	_addFocusListenersOnLayer(layer, remove) {
+		layer.eachLayer?.(child => this._addFocusListenersOnLayer(child, remove));
+
 		const el = typeof layer.getElement === 'function' && layer.getElement();
 		if (el) {
 			const toggle = remove ? DomEvent.off : DomEvent.on;
