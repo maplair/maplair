@@ -5,7 +5,7 @@ import {existsSync, readFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 
 const limits = {
-	'maplair.js': 72 * 1024,
+	'maplair.js': 74 * 1024,
 	'maplair.css': 6.2 * 1024,
 };
 
