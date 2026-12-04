@@ -162,6 +162,49 @@ describe('Marker.Drag', () => {
 		});
 	});
 
+	describe.each(['mouse', 'touch'])('disabling during a drag with %s', (pointerType) => {
+		const frames = n => new Promise((resolve) => {
+			const step = () => (n-- ? requestAnimationFrame(step) : resolve());
+			step();
+		});
+
+		it('ends the drag and stops autoPan when dragging is disabled', async () => {
+			const marker = new Marker([0, 0], {draggable: true, autoPan: true}).addTo(map);
+			const moveend = vi.fn();
+			const dragend = vi.fn();
+			marker.on('moveend', moveend);
+			marker.on('dragend', dragend);
+
+			const finger = new Finger(pointerType);
+			await finger.moveTo(300, 280).down().moveBy(5, 0).moveTo(590, 300);
+
+			marker.dragging.disable();
+			expect(moveend).toHaveBeenCalledOnce();
+			expect(dragend).toHaveBeenCalledOnce();
+
+			await frames(2);
+			const center = map.getCenter();
+			await frames(10);
+			expect(map.getCenter()).to.be.nearLatLng(center);
+			await finger.up();
+			expect(dragend).toHaveBeenCalledOnce();
+		});
+
+		it('stops autoPan when the marker is removed', async () => {
+			const marker = new Marker([0, 0], {draggable: true, autoPan: true}).addTo(map);
+
+			const finger = new Finger(pointerType);
+			await finger.moveTo(300, 280).down().moveBy(5, 0).moveTo(590, 300);
+
+			marker.remove();
+			await frames(2);
+			const center = map.getCenter();
+			await frames(10);
+			expect(map.getCenter()).to.be.nearLatLng(center);
+			await finger.up();
+		});
+	});
+
 	describe.each(['mouse', 'touch'])('changing the icon with %s', (pointerType) => {
 		const start = new Point(300, 280);
 		const offset = new Point(56, 32);
