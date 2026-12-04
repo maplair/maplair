@@ -53,8 +53,8 @@ export class PinchZoomHandler extends Handler {
 	removeHooks() {
 		this._map._container.classList.remove('maplair-touch-zoom');
 		DomEvent.off(this._map._container, 'pointerdown', this._onPointerStart, this);
-		DomEvent.off(this._map._container, 'pointermove', this._onPointerMove, this);
-		DomEvent.off(this._map._container, 'pointerup pointercancel', this._onPointerEnd, this);
+		// disabling during a pinch ends it, so the next pinch can start
+		this._onPointerEnd();
 	}
 
 	_onPointerStart(e) {
