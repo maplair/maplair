@@ -602,6 +602,8 @@ export class Tooltip extends DivOverlay {
 	}
 
 	_updatePosition() {
+		if (!this._map) { return; }
+
 		const pos = this._map._snapLayerPoint(this._map.latLngToLayerPoint(this._latlng));
 		this._setPosition(pos);
 	}
