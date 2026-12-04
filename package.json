@@ -69,6 +69,10 @@
       "types": "./dist/types/layer/vector/Path.ZoomStyles.d.ts",
       "default": "./dist/esm/layer/vector/Path.ZoomStyles.js"
     },
+    "./vector-tiles": {
+      "types": "./dist/types/layer/tile/VectorTileLayer.d.ts",
+      "default": "./dist/esm/layer/tile/VectorTileLayer.js"
+    },
     "./elements": {
       "types": "./dist/types/elements/index.d.ts",
       "default": "./dist/esm/elements/index.js"
@@ -135,6 +139,7 @@
   ],
   "license": "BSD-2-Clause",
   "dependencies": {
-    "@types/geojson": "^7946.0.16"
+    "@types/geojson": "^7946.0.16",
+    "pbf": "^5.2.1"
   }
 }

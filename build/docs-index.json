@@ -5,7 +5,7 @@
 		{"title": "UI layers", "items": ["Marker", "DivOverlay", "Popup", "Tooltip"]},
 		{"title": "Raster layers", "items": ["TileLayer", "WMSTileLayer", "ImageOverlay", "VideoOverlay", "SVGOverlay", "HeatLayer"]},
 		{"title": "Vector layers", "items": ["Path", "Polyline", "Polygon", "Rectangle", "Circle", "CircleMarker", "SVG", "Canvas"]},
-		{"title": "Other layers", "items": ["LayerGroup", "FeatureGroup", "MarkerClusterGroup", "GeoJSON", "Classification", "GridLayer"]},
+		{"title": "Other layers", "items": ["LayerGroup", "FeatureGroup", "MarkerClusterGroup", "GeoJSON", "Classification", "GridLayer", "VectorTileLayer"]},
 		{"title": "Basic types", "items": ["LatLng", "LatLngBounds", "Point", "Bounds", "Icon", "DefaultIcon", "DivIcon", "SvgIcon"]},
 		{"title": "Controls", "items": ["ZoomControl", "AttributionControl", "LayersControl", "LegendControl", "MiniMapControl", "ScaleControl", "SearchControl", "SideBySideControl", "FullscreenControl", "LocateControl", "RotateControl", "ButtonControl", "ButtonBarControl", "TextControl", "TimeControl", "ContextMenu"]},
 		{"title": "Map handlers", "items": ["DragHandler", "BoxZoomHandler", "DoubleClickZoomHandler", "ScrollWheelZoomHandler", "KeyboardHandler", "PinchZoomHandler", "TapDragZoomHandler", "TapHoldHandler", "DisplaceHandler", "MarkerDrag"]},

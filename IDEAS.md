@@ -810,6 +810,8 @@ control (23), until then a `ButtonControl` calling `map.locate({setView: true})`
 
 ## 52. Vector tile layer
 
+**Status:** implemented as `VectorTileLayer` in the optional module `maplair/vector-tiles` (decoding with `pbf`, not in the script tag bundles): URL template or `loadTile`, a style function per feature, `maxDataZoom` overzooming, `setStyle()`/`repaint()` without loading again, `getFeaturesAt(containerPoint)`. Seams are avoided by the buffer of the tiles, drawn outside of the canvas.
+
 Effort: large
 
 The danger rating fills and the hovered region outlines come from MVT tiles in
