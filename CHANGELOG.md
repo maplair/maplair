@@ -3,7 +3,7 @@ Maplair Changelog
 
 (all changes of Leaflet without author notice are by [@mourner](https://github.com/mourner))
 
-## Unreleased
+## 4.9.0 (2026-12-04)
 
 ### Maplair
 
