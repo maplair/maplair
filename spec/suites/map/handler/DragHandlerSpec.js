@@ -1,7 +1,7 @@
 import {expect, vi} from 'vite-plus/test';
 import {DomUtil, GridLayer, LatLng, LatLngBounds, MaplairMap, Marker, Point, SimpleCRS} from 'maplair';
 import UIEventSimulator from 'ui-event-simulator';
-import {createContainer, removeMapContainer, Finger} from '../../SpecHelper.js';
+import {createClock, createContainer, removeMapContainer, restoreClock, Finger} from '../../SpecHelper.js';
 
 describe('DragHandler', () => {
 	let container, map;
@@ -411,26 +411,32 @@ describe('DragHandler', () => {
 			const clickSpy = vi.fn();
 			map.on('click', clickSpy);
 
-			const zoomEnded = new Promise((resolve) => { map.once('zoomend', resolve); });
-			await new Promise((resolve) => {
-				map.once('zoomanim', resolve);
-				map.setZoom(2);
-			});
-			expect(map._animatingZoom).to.be.true;
+			// the zoom ends on a faked timer rather than a real transition, which can end mid-drag on a slow runner
+			createClock();
+			try {
+				await new Promise((resolve) => {
+					map.once('zoomanim', resolve);
+					map.setZoom(2);
+				});
+				expect(map._animatingZoom).to.be.true;
 
-			const rect = container.getBoundingClientRect(),
-			latLng = map.containerPointToLatLng([200 - rect.left, 200 - rect.top]);
+				const rect = container.getBoundingClientRect(),
+				latLng = map.containerPointToLatLng([200 - rect.left, 200 - rect.top]);
 
-			const finger = new Finger();
-			await finger.moveTo(200, 200).down().moveBy(5, 0);
-			expect(map._animatingZoom).to.be.true;
-			await zoomEnded;
-			await finger.moveTo(300, 240).up();
-			UIEventSimulator.fire('click', container, {detail: 1});
+				const finger = new Finger();
+				await finger.moveTo(200, 200).down().moveBy(5, 0);
+				expect(map._animatingZoom).to.be.true;
+				vi.advanceTimersByTime(1000);
+				expect(map._animatingZoom).to.be.false;
+				await finger.moveTo(300, 240).up();
+				UIEventSimulator.fire('click', container, {detail: 1});
 
-			expect(map.getZoom()).to.equal(2);
-			expect(map.latLngToContainerPoint(latLng)).to.be.near([300 - rect.left, 240 - rect.top]);
-			expect(clickSpy).not.toHaveBeenCalled();
+				expect(map.getZoom()).to.equal(2);
+				expect(map.latLngToContainerPoint(latLng)).to.be.near([300 - rect.left, 240 - rect.top]);
+				expect(clickSpy).not.toHaveBeenCalled();
+			} finally {
+				restoreClock();
+			}
 		});
 
 		it('does not change the center of the map when drag is disabled on click', async () => {
