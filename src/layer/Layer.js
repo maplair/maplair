@@ -77,11 +77,18 @@ const mapLayerMethods = {
 
 		layer._mapToAdd = this;
 
+		// a layer can add others (e.g. a group), so clamp the zoom to their combined limits once all are added (#6557)
+		const nested = this._changingLayers;
+		this._changingLayers = true;
+
 		if (layer.beforeAdd) {
 			layer.beforeAdd(this);
 		}
 
 		this.whenReady(layer._layerAdd, layer);
+
+		this._changingLayers = nested;
+		if (!nested) { this._clampZoomToLayers(); }
 
 		return this;
 	},
@@ -97,9 +104,15 @@ const mapLayerMethods = {
 
 		if (!this._layers[id]) { return this; }
 
+		const nested = this._changingLayers;
+		this._changingLayers = true;
+
 		if (this._loaded) {
 			layer.onRemove(this);
 		}
+
+		this._changingLayers = nested;
+		if (!nested) { this._clampZoomToLayers(); }
 
 		delete this._layers[id];
 
@@ -187,7 +200,10 @@ const mapLayerMethods = {
 		if (oldZoomSpan !== this._getZoomSpan()) {
 			this.fire('zoomlevelschange');
 		}
+		if (!this._changingLayers) { this._clampZoomToLayers(); }
+	},
 
+	_clampZoomToLayers() {
 		if (this.options.maxZoom === undefined && this._layersMaxZoom !== undefined && this.getZoom() > this._layersMaxZoom) {
 			this.setZoom(this._layersMaxZoom);
 		}

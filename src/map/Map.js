@@ -332,6 +332,7 @@ export class MaplairMap extends Evented {
 		this._handlers = [];
 		this._layers = {};
 		this._zoomBoundLayers = {};
+		this._changingLayers = false;
 		// canvas renderers on the map, topmost first
 		this._canvases = [];
 		this._sizeChanged = true;
