@@ -21,6 +21,19 @@ Ported from Leaflet (changes without author notice are by [@mourner](https://git
 #### 🐞 Bugfixes
 
 * Don't fire a click after a pinch zoom on iOS, fixing https://github.com/Leaflet/Leaflet/issues/10629
+* Don't jump the zoom when adding or removing a layer group with combined zoom limits, fixing https://github.com/Leaflet/Leaflet/issues/6557
+* Clamp the zoom after a removed layer stops listening to the map by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10641
+* A pan started from the final frame of a previous pan is no longer cancelled, fixing https://github.com/Leaflet/Leaflet/issues/10616
+* `invalidateSize()` fires `resize`, `move` and `moveend` when the size changes without moving the center pixel by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10650
+* Keyboard shortcuts work after re-enabling the handler on a focused map by [@alphaNumericEntity](https://github.com/alphaNumericEntity) in https://github.com/Leaflet/Leaflet/pull/10632
+* Disabling pinch zoom ends a pinch in progress by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10643, disabling wheel zoom resets the wheel debounce by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10645, and disabling marker dragging ends a drag in progress and its auto-panning by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10644
+* GeoJSON: `resetStyle()` resets the layers of MultiPoint and GeometryCollection features by [@Asimmirzac](https://github.com/Asimmirzac) in https://github.com/Leaflet/Leaflet/pull/10633, and `toGeoJSON()` keeps the order of GeometryCollection members by [@divya0795](https://github.com/divya0795) in https://github.com/Leaflet/Leaflet/pull/10634
+* Group tooltips follow layers added to and removed from the group later by [@imeerkhurram](https://github.com/imeerkhurram) in https://github.com/Leaflet/Leaflet/pull/10636
+* Canvas: a zero-radius circle marker is only hit on its rendered dot by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10637
+* Circle bounds are correct while the renderer's path view lags behind the map by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10649
+* WMSTileLayer respects the options and default WMS params of subclasses by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10639
+* Don't throw on Marker `setRotation()` with a tooltip that isn't open by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10646, nor when a ScaleControl is removed before the map loads by [@hkwongax](https://github.com/hkwongax) in https://github.com/Leaflet/Leaflet/pull/10648
+* The container's scroll listener is removed with the map by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10651
 
 #### 📝 Docs
 
@@ -29,6 +42,7 @@ Ported from Leaflet (changes without author notice are by [@mourner](https://git
 #### 🧪 Tests
 
 * Negative `pad()` ratios of bounds by [@BernardAgr](https://github.com/BernardAgr) in https://github.com/Leaflet/Leaflet/pull/10626
+* End the zoom during a drag on a faked timer, against flakiness on WebKit
 
 ## 4.8.0 (2026-11-23)
 
