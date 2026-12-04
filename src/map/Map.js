@@ -101,6 +101,21 @@ const zoomAnimDuration = 250;
  * in an inactive tab) keeps its size, view and bounds until it is shown again.
  */
 
+// Whether the element `a` is painted above `b`: by the z-index of their (positioned) ancestors below
+// their common ancestor, as the map panes, then by DOM order.
+function isAbove(a, b) {
+	if (a.contains(b) || b.contains(a)) { return b.contains(a); }
+	const pathA = [];
+	for (let el = a; el; el = el.parentNode) { pathA.unshift(el); }
+	const pathB = [];
+	for (let el = b; el; el = el.parentNode) { pathB.unshift(el); }
+	let i = 0;
+	while (pathA[i] === pathB[i]) { i++; }
+	const z = el => +getComputedStyle(el).zIndex || 0;
+	return z(pathA[i]) - z(pathB[i]) > 0 ||
+		z(pathA[i]) === z(pathB[i]) && !!(pathB[i].compareDocumentPosition(pathA[i]) & Node.DOCUMENT_POSITION_FOLLOWING);
+}
+
 /**
  * Options of the geolocation methods of `MaplairMap`, e.g. `locate()`.
  * @typedef {object} LocateOptions
@@ -1347,6 +1362,64 @@ export class MaplairMap extends Evented {
 		return this._container;
 	}
 
+
+	/**
+	 * Returns all interactive layers at the given point (relative to the map container),
+	 * topmost first: paths of canvas and SVG renderers, markers and interactive image
+	 * overlays. Unlike pointer events, which are fired on the topmost layer (and bubble to
+	 * its parents), this finds the overlapping layers below it too, e.g. on `click`:
+	 *
+	 * ```js
+	 * map.on('click', (e) => {
+	 * 	const layers = map.getLayersAt(e.containerPoint);
+	 * });
+	 * ```
+	 *
+	 * DOM layers (markers and SVG paths) are found with
+	 * [`document.elementsFromPoint()`](https://developer.mozilla.org/docs/Web/API/Document/elementsFromPoint),
+	 * so only in the visible part of the page. Points on a control or outside of the map have no layers.
+	 * @group Methods for getting map state
+	 * @param {PointExpression} point
+	 * @returns {Layer[]}
+	 */
+	getLayersAt(point) {
+		point = Point.from(point);
+		const container = this._container,
+		rect = container.getBoundingClientRect(),
+		domHits = [],
+		canvasHits = [];
+
+		const elements = document.elementsFromPoint(
+			rect.left + container.clientLeft + point.x,
+			rect.top + container.clientTop + point.y
+		);
+		// nothing under the controls or elements covering the map
+		if (!container.contains(elements[0]) || this._controlContainer?.contains(elements[0])) { return []; }
+		for (const el of elements) {
+			// the nearest layer of the element
+			for (let src = el; src && src !== container; src = src.parentNode) {
+				const layer = this._targets[Util.stamp(src)];
+				if (layer) {
+					if (!domHits.some(hit => hit.layer === layer)) { domHits.push({layer, el: src}); }
+					break;
+				}
+			}
+		}
+
+		const layerPoint = this.containerPointToLayerPoint(point);
+		for (const renderer of this._canvases) {
+			for (const layer of renderer._layersAt(layerPoint)) {
+				canvasHits.push({layer, el: renderer._container});
+			}
+		}
+
+		// merges the hits, both topmost first, by the stacking order of their elements
+		const result = [];
+		while (domHits.length && canvasHits.length) {
+			result.push((isAbove(canvasHits[0].el, domHits[0].el) ? canvasHits : domHits).shift().layer);
+		}
+		return [...result, ...domHits.map(hit => hit.layer), ...canvasHits.map(hit => hit.layer)];
+	}
 
 	/**
 	 * Returns the scale factor to be applied to a map transition from zoom level

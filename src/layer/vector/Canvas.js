@@ -350,6 +350,21 @@ export class Canvas extends Renderer {
 		}
 	}
 
+	/**
+	 * Returns all interactive layers at the given layer point, topmost first.
+	 * @param {Point} point
+	 * @returns {Path[]}
+	 */
+	_layersAt(point) {
+		const layers = [];
+		for (let order = this._drawLast; order; order = order.prev) {
+			if (order.layer.options.interactive && order.layer._containsPoint(point)) {
+				layers.push(order.layer);
+			}
+		}
+		return layers;
+	}
+
 	_bringToFront(layer) {
 		const order = layer._order;
 		if (order?.next) { // unless already last

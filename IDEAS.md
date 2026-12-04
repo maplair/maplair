@@ -836,6 +836,8 @@ style specs.
 
 ## 53. All features at a point
 
+**Status:** implemented: `map.getLayersAt(containerPoint)` returns all interactive layers at a point, topmost first (canvas and SVG paths, markers, image overlays).
+
 Effort: medium
 
 The app needs every feature under the pointer on click and pointer move: the
