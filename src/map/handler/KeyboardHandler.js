@@ -85,12 +85,19 @@ export class KeyboardHandler extends Handler {
 			pointerdown: this._onPointerDown,
 			keydown: this._onContainerKeyDown
 		}, this);
+
+		// a container that already has focus gets no focus event, e.g. when the handler is re-enabled
+		if (container.matches(':focus')) {
+			this._focused = true;
+			on(document, 'keydown', this._onKeyDown, this);
+		}
 	}
 
 	/**
 	 * Called when the handler is disabled, removes the event hooks.
 	 */
 	removeHooks() {
+		this._focused = false;
 		off(document, 'keydown', this._onKeyDown, this);
 
 		if (this._map.options.ariaKeyShortcuts) {
