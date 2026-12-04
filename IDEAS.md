@@ -278,7 +278,7 @@ tried in turn.
 
 ## 23. Locate control
 
-**Status:** open.
+**Status:** implemented as `LocateControl` (`<maplair-locate-control>`): a dot and an accuracy circle, following the position until the map is dragged, translated error messages. Not yet: the map option `locateControl`, the `<geolocation>` element.
 
 [#10097](https://github.com/Leaflet/Leaflet/issues/10097), leaflet-locatecontrol
 (875 ⭐) · effort: small

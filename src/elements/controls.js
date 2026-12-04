@@ -3,6 +3,7 @@ import {ScaleControl} from '../control/ScaleControl.js';
 import {AttributionControl} from '../control/AttributionControl.js';
 import {LayersControl} from '../control/LayersControl.js';
 import {FullscreenControl} from '../control/FullscreenControl.js';
+import {LocateControl} from '../control/LocateControl.js';
 import {MiniMapControl} from '../control/MiniMapControl.js';
 import {SearchControl} from '../control/SearchControl.js';
 import {LegendControl} from '../control/LegendControl.js';
@@ -120,6 +121,11 @@ export class LayersControlElement extends ControlElement {
 /** `<maplair-fullscreen-control>`: a [`FullscreenControl`](#fullscreencontrol). */
 export class FullscreenControlElement extends ControlElement {
 	static Class = FullscreenControl;
+}
+
+/** `<maplair-locate-control>`: a [`LocateControl`](#locatecontrol). */
+export class LocateControlElement extends ControlElement {
+	static Class = LocateControl;
 }
 
 /**
@@ -444,6 +450,7 @@ define('maplair-scale-control', ScaleControlElement);
 define('maplair-attribution-control', AttributionControlElement);
 define('maplair-layers-control', LayersControlElement);
 define('maplair-fullscreen-control', FullscreenControlElement);
+define('maplair-locate-control', LocateControlElement);
 define('maplair-minimap-control', MiniMapControlElement);
 define('maplair-search-control', SearchControlElement);
 define('maplair-legend-control', LegendControlElement);

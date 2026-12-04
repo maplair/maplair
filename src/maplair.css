@@ -510,8 +510,54 @@ path.maplair-interactive:focus:not(:focus-visible) {
 }
 
 .maplair-control-fullscreen-button svg,
+.maplair-control-locate-button svg,
 .maplair-control-rotate-button svg {
 	vertical-align: middle;
+}
+
+/* locate control */
+
+.maplair-control-locate {
+	position: relative;
+}
+
+.maplair-control-locate-active .maplair-control-locate-button {
+	color: var(--maplair-color-progressive);
+}
+
+.maplair-control-locate-waiting .maplair-control-locate-button svg {
+	animation: maplair-locate-waiting 1s ease-in-out infinite alternate;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
+@keyframes maplair-locate-waiting {
+	to {
+		opacity: 0.3;
+	}
+}
+
+/* the error message next to the button, rendered also when empty as a live region */
+.maplair-control-locate-message {
+	position: absolute;
+	top: 0;
+	inset-inline-start: calc(100% + var(--maplair-spacing-50));
+	width: max-content;
+	max-width: 15rem;
+	padding: var(--maplair-spacing-25) var(--maplair-spacing-50);
+	border-radius: var(--maplair-border-radius-base);
+	background-color: var(--maplair-background-color-base);
+	color: var(--maplair-color-base);
+
+	&:empty {
+		padding: 0;
+	}
+}
+
+.maplair-right .maplair-control-locate-message {
+	inset-inline: auto calc(100% + var(--maplair-spacing-50));
 }
 
 /* the map enlarged to the window where the Fullscreen API is not available */

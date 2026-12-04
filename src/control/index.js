@@ -5,6 +5,7 @@ export {ContextMenu} from './ContextMenu.js';
 export {FullscreenControl} from './FullscreenControl.js';
 export {LayersControl} from './LayersControl.js';
 export {LegendControl} from './LegendControl.js';
+export {LocateControl} from './LocateControl.js';
 export {MiniMapControl} from './MiniMapControl.js';
 export {ScaleControl} from './ScaleControl.js';
 export {SearchControl} from './SearchControl.js';

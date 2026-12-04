@@ -140,7 +140,7 @@ One element per control, children of the map; `position` maps to the option.
 |---|---|
 | `<maplair-zoom-control>`, `<maplair-scale-control>`, `<maplair-attribution-control>` | the defaults of the map can be turned off with `zoom-control="false"` etc. on the map |
 | `<maplair-layers-control>` | lists the layers with a `name`, no configuration needed; `collapsed` |
-| `<maplair-fullscreen-control>`, `<maplair-rotate-control>`, `<maplair-minimap-control>` | the minimap's layer as a child layer element |
+| `<maplair-fullscreen-control>`, `<maplair-locate-control>`, `<maplair-rotate-control>`, `<maplair-minimap-control>` | the minimap's layer as a child layer element |
 | `<maplair-search-control>` | `provider="nominatim"` (with `accept-usage-policy`), or `layers="#huts"` to search a GeoJSON layer by `property` |
 | `<maplair-legend-control>` | the legends of classifications on the map |
 | `<maplair-time-control>` | `times` or `interval`, `period`, `loop`; time-aware children (WMS `time`) |

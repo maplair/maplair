@@ -1,5 +1,6 @@
 {
 	"A JavaScript library for interactive maps": "A JavaScript library for interactive maps",
+	"Access to your location was denied": "Access to your location was denied",
 	"All other values": "All other values",
 	"Clear the search": "Clear the search",
 	"Close": "Close",
@@ -23,6 +24,7 @@
 	"Reset north": "Reset north",
 	"Search": "Search",
 	"Search results": "Search results",
+	"Show my location": "Show my location",
 	"Show or hide the keyboard shortcuts": "Show or hide the keyboard shortcuts",
 	"Show the overview map": "Show the overview map",
 	"Step back": "Step back",
@@ -30,6 +32,8 @@
 	"The search failed": "The search failed",
 	"Time": "Time",
 	"View fullscreen": "View fullscreen",
+	"Your location could not be found in time": "Your location could not be found in time",
+	"Your location is not available": "Your location is not available",
 	"Zoom in": "Zoom in",
 	"Zoom out": "Zoom out",
 	"{count} markers": "{count} markers",
