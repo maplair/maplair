@@ -859,6 +859,8 @@ needs a global `L` and overrides the private `_removeTile()`.
 
 ## 55. Multiply blending
 
+**Status:** implemented: option `blendMode` and `setBlendMode()` of `GridLayer` and `ImageOverlay` (attribute `blend-mode` of the elements).
+
 Effort: small (optional)
 
 The danger rating layer is drawn with `globalCompositeOperation = "multiply"` over

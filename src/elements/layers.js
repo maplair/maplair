@@ -39,7 +39,8 @@ export class LayerElement extends MaplairElement {
 	 */
 	static setters = {
 		opacity: (layer, value) => layer.setOpacity?.(value),
-		'z-index': (layer, value) => layer.setZIndex?.(value)
+		'z-index': (layer, value) => layer.setZIndex?.(value),
+		'blend-mode': (layer, value) => layer.setBlendMode?.(value)
 	};
 
 	static get observedAttributes() {

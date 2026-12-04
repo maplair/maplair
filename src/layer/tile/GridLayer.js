@@ -57,6 +57,9 @@ import {LatLngBounds} from '../../geo/LatLngBounds.js';
  * nearest-neighbour interpolation (`image-rendering: pixelated`) instead of smoothing
  * them, so that their pixels stay crisp, e.g. while zooming or beyond `maxNativeZoom`.
  * Useful for raster data, pixel art or scientific imagery.
+ * @property {string|null} [blendMode=null] How the grid layer blends with the layers below it in its
+ * pane, a CSS [`mix-blend-mode`](https://developer.mozilla.org/docs/Web/CSS/mix-blend-mode),
+ * e.g. `'multiply'` to darken a colored overlay with the relief of a basemap.
  * @property {number} [keepBuffer=2] When panning the map, keep this many rows and
  * columns of tiles before unloading them.
  * @extends LayerOptions
@@ -163,6 +166,7 @@ export class GridLayer extends Layer {
 		pane: 'tilePane',
 		className: '',
 		pixelated: false,
+		blendMode: null,
 		keepBuffer: 2
 	};
 
@@ -254,6 +258,17 @@ export class GridLayer extends Layer {
 	setOpacity(opacity) {
 		this.options.opacity = opacity;
 		this._updateOpacity();
+		return this;
+	}
+
+	/**
+	 * Changes the [blend mode](#gridlayeroptions-blendmode) of the grid layer.
+	 * @param {string|null} blendMode
+	 * @returns {this}
+	 */
+	setBlendMode(blendMode) {
+		this.options.blendMode = blendMode;
+		this._updateBlendMode();
 		return this;
 	}
 
@@ -411,6 +426,12 @@ export class GridLayer extends Layer {
 		this._container.style.opacity = `${this.options.opacity}`;
 	}
 
+	_updateBlendMode() {
+		if (this._container) {
+			this._container.style.mixBlendMode = this.options.blendMode ?? '';
+		}
+	}
+
 	_onOpaqueTile() {}
 
 	_initContainer() {
@@ -419,6 +440,7 @@ export class GridLayer extends Layer {
 		this._container = DomUtil.create('div', `maplair-layer maplair-zoom-animated ${this.options.className ?? ''}`);
 		this._container.classList.toggle('maplair-pixelated', !!this.options.pixelated);
 		this._updateZIndex();
+		this._updateBlendMode();
 
 		if (this.options.opacity < 1) {
 			this._updateOpacity();

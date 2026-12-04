@@ -35,6 +35,9 @@ import * as DomUtil from '../dom/DomUtil.js';
  * nearest-neighbour interpolation (`image-rendering: pixelated`) instead of smoothing
  * it, so that its pixels stay crisp when zoomed in. Useful for raster data, pixel art
  * or scientific imagery.
+ * @property {string|null} [blendMode=null] How the overlay blends with the layers below it in its
+ * pane, a CSS [`mix-blend-mode`](https://developer.mozilla.org/docs/Web/CSS/mix-blend-mode),
+ * e.g. `'multiply'` to darken a colored overlay with the relief of a basemap.
  * @property {string} [decoding='auto'] Tells the browser whether to decode the image
  * in a synchronous fashion, as per the
  * [`decoding` HTML attribute](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decoding).
@@ -75,6 +78,7 @@ export class ImageOverlay extends Layer {
 		zIndex: 1,
 		className: '',
 		pixelated: false,
+		blendMode: null,
 		decoding: 'auto',
 		fetchPriority: 'auto',
 		padding: 0.5
@@ -109,6 +113,7 @@ export class ImageOverlay extends Layer {
 			this._clip = DomUtil.create('div', 'maplair-image-layer-clip maplair-zoom-animated');
 			this._clip.append(this._image);
 			this._updateZIndex();
+			this._updateBlendMode();
 
 			if (this.options.opacity < 1) {
 				this._updateOpacity();
@@ -157,6 +162,23 @@ export class ImageOverlay extends Layer {
 			this._updateOpacity();
 		}
 		return this;
+	}
+
+	/**
+	 * Changes the [blend mode](#imageoverlayoptions-blendmode) of the overlay.
+	 * @param {string|null} blendMode
+	 * @returns {this}
+	 */
+	setBlendMode(blendMode) {
+		this.options.blendMode = blendMode;
+		this._updateBlendMode();
+		return this;
+	}
+
+	_updateBlendMode() {
+		if (this._clip) {
+			this._clip.style.mixBlendMode = this.options.blendMode ?? '';
+		}
 	}
 
 	/**
