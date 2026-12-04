@@ -111,9 +111,6 @@ const mapLayerMethods = {
 			layer.onRemove(this);
 		}
 
-		this._changingLayers = nested;
-		if (!nested) { this._clampZoomToLayers(); }
-
 		delete this._layers[id];
 
 		if (this._loaded) {
@@ -122,6 +119,10 @@ const mapLayerMethods = {
 		}
 
 		layer._map = layer._mapToAdd = null;
+
+		// clamp once the layer stopped listening to map events, as zooming can't update a removed layer
+		this._changingLayers = nested;
+		if (!nested) { this._clampZoomToLayers(); }
 
 		return this;
 	},
