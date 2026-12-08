@@ -422,8 +422,11 @@ export class MaplairMap extends Evented {
 		if (this._loaded && !options.reset && options !== true) {
 
 			if (options.animate !== undefined) {
-				options.zoom = {animate: options.animate, ...options.zoom};
-				options.pan = {animate: options.animate, duration: options.duration, ...options.pan};
+				options = {
+					...options,
+					zoom: {animate: options.animate, ...options.zoom},
+					pan: {animate: options.animate, duration: options.duration, ...options.pan}
+				};
 			}
 
 			// try animating pan or zoom
