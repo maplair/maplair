@@ -576,6 +576,22 @@ describe('Map', () => {
 			expect(map.stop).toHaveBeenCalledOnce();
 		});
 
+		it('keeps the map where the flyTo animation was stopped', () => {
+			vi.useFakeTimers({toFake: ['Date', 'requestAnimationFrame', 'cancelAnimationFrame']});
+			try {
+				map.setView([0, 0], 2);
+				map.flyTo([51.505, -0.09], 5);
+				vi.advanceTimersByTime(100);
+
+				const center = map.getCenter();
+				map.stop();
+
+				expect(map.getCenter()).to.be.nearLatLng(center);
+			} finally {
+				vi.useRealTimers();
+			}
+		});
+
 		it('stops the execution of the panTo animation', () => {
 			map.setView([0, 0]);
 			map.stop = vi.fn();
