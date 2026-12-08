@@ -3,6 +3,34 @@ Maplair Changelog
 
 (all changes of Leaflet without author notice are by [@mourner](https://github.com/mourner))
 
+## Unreleased
+
+### Leaflet, since 4.9.0
+
+Ported from Leaflet (changes without author notice are by [@mourner](https://github.com/mourner))
+
+#### ♿️ Accessibility
+
+* Holding Space on a marker no longer scrolls the page by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10656
+* A keyboard marker drag keeps going when Shift is released while the arrow key is held by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10660
+
+#### 🐞 Bugfixes
+
+* `stop()` keeps the map where an interrupted `flyTo()` is by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10658
+* `flyTo()` doesn't throw when the map container has no size by [@x-labb](https://github.com/x-labb) in https://github.com/Leaflet/Leaflet/pull/10680
+* `setView()` doesn't change the options of the caller, which threw for frozen options by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10671
+* Before the map has a view, keyboard pan and zoom keys are ignored by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10653, the wheel scrolls the page by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10673 and pinch input is ignored by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10674
+* GridLayer: reset the loading state when the layer is removed by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10659
+* Path: `setStyle()`, `bringToFront()` and `bringToBack()` don't throw or redraw off the map by [@hkwongax](https://github.com/hkwongax) in https://github.com/Leaflet/Leaflet/pull/10664
+* Marker: `setIcon()` moves an open popup and a permanent tooltip by [@turalbabayev](https://github.com/turalbabayev) in https://github.com/Leaflet/Leaflet/pull/10675
+* Circle stays round when moved to a map with a non-Earth CRS by [@manch1915](https://github.com/manch1915) in https://github.com/Leaflet/Leaflet/pull/10681
+
+#### 📝 Docs
+
+* The optional coordinates of `LocationEvent` are left out when the device doesn't report them by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10667
+* The `easeLinearity` default of panning is 0.5 by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10669
+* The map panes tutorial uses the Carto key for its labels layer by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10677, and the quick start guide reuses its standalone popup by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10678
+
 ## 4.9.0 (2026-12-04)
 
 ### Maplair
