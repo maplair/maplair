@@ -568,10 +568,11 @@ export class Marker extends Layer {
 	// Clicks the marker like a button: on the keydown of Enter, on the keyup of Space
 	_onKeyDown(e) {
 		// a key pressed on a focusable element inside a DivIcon (e.g. a <button>) already clicks it natively
-		if (!this.options.interactive || e.target !== this._icon || e.repeat) { return; }
+		if (!this.options.interactive || e.target !== this._icon) { return; }
 		const down = e.type === 'keydown';
 		if (e.key === ' ') {
-			e.preventDefault(); // stop Space from scrolling the page
+			e.preventDefault(); // stop Space from scrolling the page, also while the key is held
+			if (e.repeat) { return; }
 			// a Space pressed elsewhere, e.g. before tabbing to the marker, doesn't click it
 			if (down) {
 				this._spacePressed = true;
@@ -579,7 +580,7 @@ export class Marker extends Layer {
 			}
 			if (!this._spacePressed) { return; }
 			this._spacePressed = false;
-		} else if (e.key !== 'Enter' || !down) {
+		} else if (e.key !== 'Enter' || !down || e.repeat) {
 			return;
 		}
 		// lets a popup opened by the click take the focus, see Popup.onAdd()
