@@ -120,7 +120,7 @@ export class Path extends Layer {
 		// before the option is set, which setInteractive() compares with
 		if (style && Object.hasOwn(style, 'interactive')) { this.setInteractive(style.interactive); }
 		Util.setOptions(this, style);
-		if (this._renderer) {
+		if (this._map) {
 			this._renderer._updateStyle(this);
 			if (style && (Object.hasOwn(style, 'weight') || Object.hasOwn(style, 'stroke'))) {
 				this._updateBounds();
@@ -151,7 +151,9 @@ export class Path extends Layer {
 	 * @returns {this}
 	 */
 	bringToFront() {
-		this._renderer?._bringToFront(this);
+		if (this._map) {
+			this._renderer._bringToFront(this);
+		}
 		return this;
 	}
 
@@ -160,7 +162,9 @@ export class Path extends Layer {
 	 * @returns {this}
 	 */
 	bringToBack() {
-		this._renderer?._bringToBack(this);
+		if (this._map) {
+			this._renderer._bringToBack(this);
+		}
 		return this;
 	}
 
