@@ -84,6 +84,25 @@ describe('ScrollWheelZoomHandler', () => {
 		expect(map.getZoom()).to.be.greaterThan(zoom);
 	});
 
+	it('lets the wheel scroll before the map has a view', () => {
+		map.remove();
+		map = new MaplairMap(container, {zoom: 3, zoomAnimation: false});
+		vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout', 'Date']});
+		const beforeLoad = new WheelEvent('wheel', {...scrollIn, cancelable: true});
+
+		container.dispatchEvent(beforeLoad);
+		vi.advanceTimersByTime(100);
+		expect(beforeLoad.defaultPrevented).to.be.false;
+
+		map.setView([0, 0]);
+		expect(map.getZoom()).to.equal(3);
+		const afterLoad = new WheelEvent('wheel', {...scrollIn, cancelable: true});
+		container.dispatchEvent(afterLoad);
+		vi.advanceTimersByTime(100);
+		expect(afterLoad.defaultPrevented).to.be.true;
+		expect(map.getZoom()).to.be.greaterThan(3);
+	});
+
 	it('changes the option \'wheelDebounceTime\'', (done) => {
 		const wheelDebounceTimeBefore = map.options.wheelDebounceTime;
 		map.options.wheelDebounceTime = 100;

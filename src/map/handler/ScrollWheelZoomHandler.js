@@ -79,6 +79,8 @@ export class ScrollWheelZoomHandler extends Handler {
 	}
 
 	_onWheelScroll(e) {
+		if (!this._map._loaded) { return; }
+
 		if (e.ctrlKey) {
 			// A touchpad pinch, or the wheel with the Ctrl key pressed
 			DomEvent.stop(e);
