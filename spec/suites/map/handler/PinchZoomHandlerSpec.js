@@ -19,6 +19,27 @@ describe('PinchZoomHandler', () => {
 		removeMapContainer(map, container);
 	});
 
+	it('ignores a pinch before the map has a view', async () => {
+		const onError = vi.fn(e => e.preventDefault());
+		window.addEventListener('error', onError);
+		try {
+			await Promise.all([
+				new Finger('touch').moveTo(275, 300).down().moveBy(-200, 0).up(),
+				new Finger('touch').moveTo(325, 300).down().moveBy(200, 0).up()
+			]);
+		} finally {
+			window.removeEventListener('error', onError);
+		}
+		expect(onError).not.toHaveBeenCalled();
+
+		map.setView([0, 0], 1);
+		await Promise.all([
+			new Finger('touch').moveTo(275, 300).down().moveBy(-200, 0).up(),
+			new Finger('touch').moveTo(325, 300).down().moveBy(200, 0).up()
+		]);
+		expect(map.getZoom()).to.equal(4);
+	});
+
 	it('Increases zoom when pinching out', (done) => {
 		map.setView([0, 0], 1);
 		map.once('zoomend', () => {
