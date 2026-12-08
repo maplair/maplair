@@ -199,7 +199,8 @@ export class KeyboardHandler extends Handler {
 	}
 
 	_onKeyDown(e) {
-		if (e.altKey || e.ctrlKey || e.metaKey) { return; }
+		// the map can be focused before it has a view to pan or zoom
+		if (e.altKey || e.ctrlKey || e.metaKey || !this._map._loaded) { return; }
 
 		if (e.key === '?') {
 			this._toggleHelp();
