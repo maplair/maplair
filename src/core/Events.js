@@ -69,10 +69,12 @@ const warnedEvents = new Set();
  * @property {LatLngBounds} bounds Geographical bounds of the area user is located in
  * (with respect to the accuracy of location).
  * @property {number} accuracy Accuracy of location in meters.
- * @property {number} altitude Height of the position above the WGS84 ellipsoid in meters.
- * @property {number} altitudeAccuracy Accuracy of altitude in meters.
- * @property {number} heading The direction of travel in degrees counting clockwise from true North.
- * @property {number} speed Current velocity in meters per second.
+ * @property {number} [altitude] Height of the position above the WGS84 ellipsoid in meters,
+ * if the device reports it.
+ * @property {number} [altitudeAccuracy] Accuracy of altitude in meters, if the device reports it.
+ * @property {number} [heading] The direction of travel in degrees counting clockwise from true
+ * North, if the device reports it.
+ * @property {number} [speed] Current velocity in meters per second, if the device reports it.
  * @property {number} timestamp The time when the position was acquired.
  * @extends MaplairEvent
  */
