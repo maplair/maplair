@@ -156,7 +156,7 @@ function isAbove(a, b) {
  * specified, panning is animated, except for pans longer than half the map size when
  * the user prefers reduced motion.
  * @property {number} [duration=0.25] Duration of animated panning, in seconds.
- * @property {number} [easeLinearity=0.25] The curvature factor of panning animation
+ * @property {number} [easeLinearity=0.5] The curvature factor of panning animation
  * easing (third parameter of the [Cubic Bezier curve](https://cubic-bezier.com/)).
  * 1.0 means linear animation, and the smaller this number, the more bowed the curve.
  * @property {boolean} [noMoveStart=false] If `true`, panning won't fire `movestart`
