@@ -938,6 +938,18 @@ visible. The features above are what is already built.
 2. The migration codemod: it removes the switching cost.
 3. Globe view or a WebGL point layer: the headline feature Leaflet can't match.
 
+## Round 7: from Chrome's Modern Web Guidance
+
+Checked against [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) (December 2026). Done: `hidden` on `<maplair-map>`, its size in `maplair.css`, `connectedMoveCallback()`, `:state(ready)`, the picker's keyboard and `<fieldset disabled>` support, Trusted Types, `text-scale` on the site. Already in place: `light-dark()`, `contrast-color()`, `forced-colors`, `prefers-reduced-motion`, popovers, `moveBefore()`, IME-safe Enter, status messages, form-associated elements.
+
+Left for later, each a bigger change:
+
+* **One tab stop for the markers.** Every marker is a tab stop, so a map of 500 markers takes 500 Tab presses to get past (WCAG 2.4.1 Bypass Blocks). A roving tab stop over the markers, with the arrow keys (or `focusgroup` where supported), would make the markers one stop. Needs a keyboard model that doesn't clash with panning by arrow keys.
+* **Hints for the control buttons.** The buttons are named by `aria-label` and hinted by `title`, which doesn't show on keyboard focus or touch. `popover="hint"` with `interestfor` shows a hint on hover and focus. Not Baseline yet, so it needs a fallback.
+* **ARIA of `<maplair-map>` through `ElementInternals`.** The map writes `role` and `aria-label` onto its element; on `<maplair-map>` these could be defaults of `ElementInternals`, leaving the page's attributes alone.
+* **Popup templates of `<maplair-geojson>` under Trusted Types.** The `<template popup>` is filled as an HTML string, which pages enforcing Trusted Types reject; filling a clone of the template's DOM instead would avoid HTML strings.
+* **Low fetch priority for prefetched data**, e.g. tiles loaded beyond the view, with `fetchpriority="low"` and `priority: 'low'`, once Maplair prefetches anything.
+
 ## Also implemented
 
 Features done in this fork besides the ideas above:
