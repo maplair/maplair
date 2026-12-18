@@ -1068,7 +1068,7 @@ export class MaplairMap extends Evented {
 
 		if (options.setView) {
 			const zoom = this.getBoundsZoom(bounds);
-			this.setView(latlng, options.maxZoom ? Math.min(zoom, options.maxZoom) : zoom);
+			this.setView(latlng, Math.min(zoom, options.maxZoom ?? Infinity));
 		}
 
 		const data = {
