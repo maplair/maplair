@@ -5,7 +5,7 @@ import {Bounds} from '../../geometry/Bounds.js';
 /** @import {EventListener} from '../../core/Events.js' */
 /** @import {RendererOptions} from './Renderer.js' */
 
-const DASH_SEPARATOR_RE = /[, ]+/;
+const DASH_SEPARATOR_RE = /[,\s]+/;
 
 /**
  * Options of `Canvas`.
@@ -183,7 +183,7 @@ export class Canvas extends Renderer {
 
 	_updateDashArray(layer) {
 		if (typeof layer.options.dashArray === 'string') {
-			const parts = layer.options.dashArray.split(DASH_SEPARATOR_RE);
+			const parts = layer.options.dashArray.split(DASH_SEPARATOR_RE).filter(Boolean);
 			// Ignore dash array containing invalid lengths
 			layer._dashArray = parts.map(n => Number(n)).filter(n => !isNaN(n));
 		} else {
