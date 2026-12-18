@@ -595,6 +595,19 @@ describe('Elements', () => {
 			expect(input.mock.calls[0][0]).to.be.instanceOf(InputEvent);
 		});
 
+		it('doesn\'t change the location in a disabled fieldset', () => {
+			const el = render('<form><fieldset disabled><maplair-map name="location" pick value="3,4" center="0,0" zoom="2"></maplair-map></fieldset></form>');
+			const map = el.querySelector('maplair-map');
+			map.map.fire('click', {latlng: new LatLng(1, 1)});
+			expect(map.value).to.equal('3,4');
+			expect(map._pickMarker.dragging.enabled()).to.be.false;
+
+			el.querySelector('fieldset').disabled = false;
+			map.map.fire('click', {latlng: new LatLng(1, 1)});
+			expect(map.value).to.equal('1,1');
+			expect(map._pickMarker.dragging.enabled()).to.be.true;
+		});
+
 		it('starts with the location of value', () => {
 			const el = render('<form><maplair-map name="location" pick value="3,4" center="0,0" zoom="2"></maplair-map></form>');
 			expect(new FormData(el).get('location')).to.equal('3,4');

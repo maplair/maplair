@@ -23,7 +23,8 @@ const handlers = ['dragging', 'scrollWheelZoom', 'doubleClickZoom', 'boxZoom', '
  * * `reflect-view`: updates the `center` and `zoom` attributes after each move.
  * * `name` and `pick`: a form control picking a location, whose value is `lat,lng`, with
  *   `value` as the initial location, and `required`. A click picks a location, and so does
- *   Enter on the focused map, its center; the marker of the location can be dragged.
+ *   Enter on the focused map, its center; the marker of the location can be dragged. In a
+ *   disabled `<fieldset>`, the location can't be changed.
  *
  * Without `height` in the page's CSS, the map is 400 pixels high. Content other than Maplair
  * elements (e.g. a static image) is the fallback shown until the map is created.
@@ -227,7 +228,7 @@ export class MapElement extends MaplairElement {
 	}
 
 	_pick(latlng) {
-		this._setPicked(latlng, true);
+		if (!this._formDisabled) { this._setPicked(latlng, true); }
 	}
 
 	_setPicked(latlng, byUser) {
@@ -246,6 +247,7 @@ export class MapElement extends MaplairElement {
 				this._pickMarker = new Marker(this._picked, {draggable: true, title: this.getAttribute('aria-label') ?? ''})
 					.on('dragend', e => this._setPicked(e.target.getLatLng(), true))
 					.addTo(map);
+				this._updatePickDisabled();
 			} else if (this._picked) {
 				this._pickMarker.setLatLng(this._picked);
 			} else if (this._pickMarker) {
@@ -264,6 +266,16 @@ export class MapElement extends MaplairElement {
 		} else {
 			this._internals.setValidity({});
 		}
+	}
+
+	formDisabledCallback(disabled) {
+		this._formDisabled = disabled;
+		this._updatePickDisabled();
+	}
+
+	_updatePickDisabled() {
+		const dragging = this._pickMarker?.dragging;
+		if (dragging) { dragging[this._formDisabled ? 'disable' : 'enable'](); }
 	}
 
 	formResetCallback() {
