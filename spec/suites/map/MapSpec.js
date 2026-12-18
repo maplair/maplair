@@ -1814,6 +1814,37 @@ describe('Map', () => {
 			map.on('zoomend', callback).flyTo(newCenter, newZoom, {duration: 0.1});
 		}, 10000);
 
+		it('caps the automatic duration of a long flight', () => {
+			map.setView([0, 0], 0);
+			vi.useFakeTimers({toFake: ['Date', 'requestAnimationFrame', 'cancelAnimationFrame']});
+			try {
+				const moveend = vi.fn();
+				map.on('moveend', moveend);
+
+				map.flyTo([10, 11], 12, {animate: true, maxDuration: 0.1});
+				vi.advanceTimersByTime(64);
+				expect(moveend).not.toHaveBeenCalled();
+				vi.advanceTimersByTime(64);
+				expect(moveend).toHaveBeenCalledOnce();
+				expect(map.getCenter()).to.eqlLatLng([10, 11]);
+				expect(map.getZoom()).to.equal(12);
+			} finally {
+				vi.useRealTimers();
+			}
+		});
+
+		it('does not stretch a short flight to maxDuration', () => {
+			map.setView([0, 0], 0);
+			vi.useFakeTimers({toFake: ['Date', 'requestAnimationFrame', 'cancelAnimationFrame']});
+			try {
+				map.flyTo([0, 0], 1, {animate: true, maxDuration: 5});
+				vi.advanceTimersByTime(1000);
+				expect(map.getZoom()).to.equal(1);
+			} finally {
+				vi.useRealTimers();
+			}
+		});
+
 		it('jumps to the target if the container has no size', () => {
 			container.style.width = container.style.height = '0';
 			map.setView([0, 0], 5);
