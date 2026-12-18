@@ -76,7 +76,8 @@ export class DragHandler extends Handler {
 			}
 		}
 		this._map._container.classList.add('maplair-grab', 'maplair-touch-drag');
-		this._draggable.enable();
+		// before the map has a view there is nothing to drag, and the drag's maxBounds limit and inertia need one
+		this._map.whenReady(this._enableDraggable, this);
 		this._positions = [];
 		this._times = [];
 	}
@@ -85,8 +86,13 @@ export class DragHandler extends Handler {
 	 * Called when the handler is disabled, removes the event hooks.
 	 */
 	removeHooks() {
+		this._map.off('load', this._enableDraggable, this);
 		this._map._container.classList.remove('maplair-grab', 'maplair-touch-drag');
 		this._draggable.disable();
+	}
+
+	_enableDraggable() {
+		this._draggable.enable();
 	}
 
 	/**
