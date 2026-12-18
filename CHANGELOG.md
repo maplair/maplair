@@ -5,6 +5,26 @@ Maplair Changelog
 
 ## Unreleased
 
+### Maplair
+
+(changes without author notice are by [@simon04](https://github.com/simon04))
+
+#### ❇️ New Features
+
+* Works on pages enforcing Trusted Types: Maplair's own markup, like the icons of its controls, goes through its `maplair` policy (allowed with `trusted-types maplair` in the Content Security Policy), and attributions can be `TrustedHTML`
+* Web components: moving an element with `moveBefore()` keeps its instance, e.g. the view of a map; elements match `:state(ready)` once created
+* `<maplair-map pick>`: Enter on the focused map picks its center, and a disabled `<fieldset>` disables the picker
+
+#### 🐞 Bugfixes
+
+* `<maplair-map hidden>` is hidden
+* `<maplair-map>` is sized by `maplair.css`, so the page doesn't shift when the script loads
+* `<maplair-map pick value="…">` shows the marker of its initial location
+
+#### 📝 Docs
+
+* The website scales its text with the text size of the operating system
+
 ### Leaflet, since 4.9.0
 
 Ported from Leaflet (changes without author notice are by [@mourner](https://github.com/mourner))
