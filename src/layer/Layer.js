@@ -183,7 +183,8 @@ const mapLayerMethods = {
 	_updateZoomLevels() {
 		let minZoom = Infinity,
 		maxZoom = -Infinity;
-		const oldZoomSpan = this._getZoomSpan();
+		const oldMinZoom = this.getMinZoom(),
+		oldMaxZoom = this.getMaxZoom();
 
 		for (const l of Object.values(this._zoomBoundLayers)) {
 			const options = l.options;
@@ -198,7 +199,7 @@ const mapLayerMethods = {
 		this._layersMaxZoom = maxZoom === -Infinity ? undefined : maxZoom;
 		this._layersMinZoom = minZoom === Infinity ? undefined : minZoom;
 
-		if (oldZoomSpan !== this._getZoomSpan()) {
+		if (oldMinZoom !== this.getMinZoom() || oldMaxZoom !== this.getMaxZoom()) {
 			this.fire('zoomlevelschange');
 		}
 		if (!this._changingLayers) { this._clampZoomToLayers(); }

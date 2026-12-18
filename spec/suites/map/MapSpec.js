@@ -1379,6 +1379,19 @@ describe('Map', () => {
 				new TileLayer('', {minZoom: 0, maxZoom: 10}).addTo(map);
 				expect(spy).toHaveBeenCalled();
 			});
+
+			it('fires a zoomlevelschange event if the layer only limits the minimum zoom', () => {
+				const spy = vi.fn();
+				map.setView([0, 0], 3);
+				map.on('zoomlevelschange', spy);
+				const layer = new GridLayer({minZoom: 3}).addTo(map);
+				expect(spy).toHaveBeenCalledOnce();
+				expect(map.zoomControl._zoomOutButton.getAttribute('aria-disabled')).to.equal('true');
+
+				map.removeLayer(layer);
+				expect(spy).toHaveBeenCalledTimes(2);
+				expect(map.zoomControl._zoomOutButton.getAttribute('aria-disabled')).to.equal('false');
+			});
 		});
 
 		describe('when a new layer with greater zoomlevel coverage than the current layer is added to a map', () => {

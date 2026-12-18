@@ -1908,10 +1908,6 @@ export class MaplairMap extends Evented {
 		return pos;
 	}
 
-	_getZoomSpan() {
-		return this.getMaxZoom() - this.getMinZoom();
-	}
-
 	_panInsideMaxBounds() {
 		if (!this._enforcingBounds) {
 			this.panInsideBounds(this.options.maxBounds);
