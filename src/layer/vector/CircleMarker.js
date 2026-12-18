@@ -113,8 +113,10 @@ export class CircleMarker extends Path {
 	 */
 	setStyle(options) {
 		super.setStyle(options);
-		if (options?.radius !== undefined) {
-			this.setRadius(options.radius);
+		// GeoJSON.resetStyle restores the layer options before applying the style.
+		const radius = this.options.radius;
+		if (radius !== undefined && radius !== this._radius) {
+			this.setRadius(radius);
 		}
 		return this;
 	}
