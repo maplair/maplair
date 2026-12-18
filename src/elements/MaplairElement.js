@@ -29,6 +29,8 @@ ignoredPrefixes = /^(aria|data)-/;
  *
  * An element creates its Maplair instance (e.g. a `Marker`) when connected, adds it to the
  * map or layer of the nearest Maplair element around it, and removes it when disconnected.
+ * Moving an element with [`moveBefore()`](https://developer.mozilla.org/docs/Web/API/Element/moveBefore)
+ * keeps its instance, e.g. the view of a map.
  * The attributes are the options of the class in kebab-case (`maxZoom` → `max-zoom`),
  * parsed by the type of their default: numbers, booleans (present, or `"false"`), strings,
  * and JSON for objects and arrays. Coordinates are written as `lat,lng`, lists of them
@@ -110,6 +112,14 @@ export class MaplairElement extends (globalThis.HTMLElement ?? class {}) {
 
 	disconnectedCallback() {
 		this._disconnect(false);
+	}
+
+	// moved with `moveBefore()`, which keeps the state of the element: keeps the instance (e.g. the view of a
+	// map), unless the element moved into another Maplair element
+	connectedMoveCallback() {
+		if (this._findParent() === this._parent) { return; }
+		this._disconnect(true);
+		this._connect();
 	}
 
 	attributeChangedCallback(name, oldValue, value) {

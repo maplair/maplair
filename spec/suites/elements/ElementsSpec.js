@@ -187,6 +187,34 @@ describe('Elements', () => {
 			expect(el.map.hasLayer(markerEl.layer)).to.be.true;
 		});
 
+		it('keeps the map and its layers when moved with moveBefore()', () => {
+			const el = render('<maplair-map center="0,0" zoom="2"><maplair-marker latlng="1,2"></maplair-marker></maplair-map>');
+			const map = el.map, marker = el.querySelector('maplair-marker').layer;
+			map.setZoom(4, {animate: false});
+			const other = document.createElement('section');
+			container.append(other);
+			other.moveBefore(el, null);
+			expect(el.map).to.equal(map);
+			expect(map.getZoom()).to.equal(4);
+			expect(map.hasLayer(marker)).to.be.true;
+		});
+
+		it('moves a layer into another group with moveBefore()', () => {
+			const el = render(`<maplair-map center="0,0" zoom="2">
+				<maplair-layer-group id="a"><maplair-marker latlng="1,2"></maplair-marker></maplair-layer-group>
+				<maplair-layer-group id="b"></maplair-layer-group>
+			</maplair-map>`);
+			const markerEl = el.querySelector('maplair-marker'),
+			a = el.querySelector('#a').layer, b = el.querySelector('#b');
+			const marker = markerEl.layer;
+			b.moveBefore(markerEl, null);
+			expect(a.hasLayer(marker)).to.be.false;
+			expect(b.layer.hasLayer(markerEl.layer)).to.be.true;
+
+			b.moveBefore(markerEl, null);
+			expect(b.layer.hasLayer(markerEl.layer)).to.be.true;
+		});
+
 		it('removes a layer when its element is removed', () => {
 			const el = render('<maplair-map center="0,0" zoom="2"><maplair-polyline latlngs="0,0 1,1 2,0"></maplair-polyline></maplair-map>');
 			const lineEl = el.querySelector('maplair-polyline'), line = lineEl.layer;
