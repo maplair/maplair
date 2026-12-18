@@ -41,7 +41,6 @@ export class MapElement extends MaplairElement {
 
 	constructor() {
 		super();
-		this._internals = this.attachInternals?.();
 		// the layer elements with a `name`, for the layers control, and the classifications, for the legend
 		this._registry = {layers: new Set(), classifications: new Set()};
 		this._watchers = new Set();

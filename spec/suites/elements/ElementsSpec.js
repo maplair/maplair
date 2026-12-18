@@ -56,6 +56,14 @@ describe('Elements', () => {
 			expect(el.offsetHeight).to.equal(400);
 		});
 
+		it('matches :state(ready) while it has a map', () => {
+			const el = render('<maplair-map center="0,0" zoom="2"><maplair-marker latlng="1,2"></maplair-marker></maplair-map>');
+			expect(el.matches(':state(ready)')).to.be.true;
+			expect(el.querySelector('maplair-marker').matches(':state(ready)')).to.be.true;
+			el.remove();
+			expect(el.matches(':state(ready)')).to.be.false;
+		});
+
 		it('is hidden by the hidden attribute', () => {
 			const el = render('<maplair-map hidden></maplair-map>');
 			expect(el.offsetHeight).to.equal(0);

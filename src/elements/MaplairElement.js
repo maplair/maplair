@@ -39,7 +39,9 @@ ignoredPrefixes = /^(aria|data)-/;
  *
  * Maplair events are dispatched on the element as bubbling DOM events prefixed with
  * `maplair-` (e.g. `maplair-click`), with the Maplair event as `detail`;
- * `maplair-ready` is dispatched once the instance has been created.
+ * `maplair-ready` is dispatched once the instance has been created, from when on the element
+ * matches the [custom state](https://developer.mozilla.org/docs/Web/CSS/:state) `:state(ready)`,
+ * e.g. to show a placeholder until then: `maplair-map:not(:state(ready)) { background: #eee; }`.
  *
  * Where HTML ends, code takes over: [`instance`](#maplairelement-instance) (also `map`,
  * `layer` or `control`, depending on the element) is the Maplair instance, and
@@ -80,6 +82,8 @@ export class MaplairElement extends (globalThis.HTMLElement ?? class {}) {
 
 	constructor() {
 		super();
+		// for the custom state `ready`, and the form value of `<maplair-map pick>`
+		this._internals = this.attachInternals?.();
 		this._instance = null;
 		this._parent = null;
 		// child elements waiting for this element's instance, in document order
@@ -265,6 +269,7 @@ export class MaplairElement extends (globalThis.HTMLElement ?? class {}) {
 		for (const type of this._listenedTypes ?? []) { this._subscribe(type); }
 
 		this._resolveReady(instance);
+		this._internals?.states?.add('ready');
 		this.dispatchEvent(new CustomEvent(`${eventPrefix}ready`, {detail: instance}));
 
 		const pending = [...this._pending];
@@ -292,6 +297,7 @@ export class MaplairElement extends (globalThis.HTMLElement ?? class {}) {
 		this.destroy?.();
 		this._instance = null;
 		this._parent = null;
+		this._internals?.states?.delete('ready');
 		this._resetReady();
 	}
 
