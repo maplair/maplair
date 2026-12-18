@@ -2,10 +2,11 @@ import {Control} from './Control.js';
 import * as DomUtil from '../dom/DomUtil.js';
 import * as DomEvent from '../dom/DomEvent.js';
 import {I18n} from '../core/I18n.js';
+import {builtinHTML, setHTML} from '../dom/TrustedHTML.js';
 /** @import {ControlOptions} from './Control.js' */
 /** @import {MaplairMap} from '../map/Map.js' */
 
-const compass = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 11 8H5z" fill="#d22"/><path d="M8 15 5 8h6z" fill="currentColor"/></svg>';
+const compass = /* @__PURE__ */ builtinHTML('<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 11 8H5z" fill="#d22"/><path d="M8 15 5 8h6z" fill="currentColor"/></svg>');
 
 /**
  * Options of `RotateControl`.
@@ -69,7 +70,7 @@ export class RotateControl extends Control {
 		button.type = 'button';
 		button.title = title;
 		button.setAttribute('aria-label', title);
-		button.innerHTML = compass;
+		setHTML(button, compass);
 
 		DomEvent.disableClickPropagation(button);
 		DomEvent.on(button, 'click', DomEvent.stop);

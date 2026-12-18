@@ -3,8 +3,13 @@ import {Control} from './Control.js';
 import * as DomUtil from '../dom/DomUtil.js';
 import * as DomEvent from '../dom/DomEvent.js';
 import {I18n} from '../core/I18n.js';
+import {builtinHTML, setHTML} from '../dom/TrustedHTML.js';
+
 /** @import {ControlOptions} from './Control.js' */
 /** @import {MaplairMap} from '../map/Map.js' */
+
+const zoomInIcon = /* @__PURE__ */ builtinHTML('<svg width="12" height="12" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h12M6 0v12"/></svg>'),
+zoomOutIcon = /* @__PURE__ */ builtinHTML('<svg width="12" height="12" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h12"/></svg>');
 
 /**
  * Options of `ZoomControl`.
@@ -43,8 +48,8 @@ export class ZoomControl extends Control {
 
 	static defaultOptions = {
 		position: 'topleft',
-		zoomInText: '<svg width="12" height="12" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h12M6 0v12"/></svg>',
-		zoomOutText: '<svg width="12" height="12" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h12"/></svg>',
+		zoomInText: zoomInIcon,
+		zoomOutText: zoomOutIcon,
 	};
 
 	/**
@@ -114,7 +119,7 @@ export class ZoomControl extends Control {
 	_createButton(html, title, className, container, fn) {
 		const link = DomUtil.create('button', className, container);
 		link.type = 'button';
-		link.innerHTML = html;
+		setHTML(link, html);
 		link.title = title;
 		link.setAttribute('aria-label', title);
 

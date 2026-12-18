@@ -3,16 +3,17 @@ import {ButtonControl} from './ButtonControl.js';
 import * as DomUtil from '../dom/DomUtil.js';
 import * as DomEvent from '../dom/DomEvent.js';
 import {I18n} from '../core/I18n.js';
+import {builtinHTML} from '../dom/TrustedHTML.js';
 /** @import {ControlOptions} from './Control.js' */
 /** @import {MaplairMap} from '../map/Map.js' */
 /** @import {Layer} from '../layer/Layer.js' */
 /** @import {MaplairEvent} from '../core/Events.js' */
 
-const icon = path => `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="${path}"/></svg>`;
-const previousIcon = icon('M3 3h2v10H3zm10 0v10L6 8z'),
-playIcon = icon('M4 2v12l10-6z'),
-pauseIcon = icon('M4 3h3v10H4zm5 0h3v10H9z'),
-nextIcon = icon('M11 3h2v10h-2zM3 3v10l7-5z');
+const icon = path => builtinHTML(`<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="${path}"/></svg>`);
+const previousIcon = /* @__PURE__ */ icon('M3 3h2v10H3zm10 0v10L6 8z'),
+playIcon = /* @__PURE__ */ icon('M4 2v12l10-6z'),
+pauseIcon = /* @__PURE__ */ icon('M4 3h3v10H4zm5 0h3v10H9z'),
+nextIcon = /* @__PURE__ */ icon('M11 3h2v10h-2zM3 3v10l7-5z');
 
 const durationRe = /^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/;
 

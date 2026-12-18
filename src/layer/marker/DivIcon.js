@@ -66,8 +66,10 @@ export class DivIcon extends Icon {
 
 		if (options.html instanceof Element) {
 			div.replaceChildren(options.html);
+		} else if (options.html === false || options.html === '') {
+			div.replaceChildren();
 		} else {
-			div.innerHTML = options.html !== false ? options.html : '';
+			div.innerHTML = options.html;
 		}
 
 		const bgPos = options.bgPos && Point.from(options.bgPos);

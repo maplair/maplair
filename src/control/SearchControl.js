@@ -6,6 +6,7 @@ import {I18n} from '../core/I18n.js';
 import {LatLng} from '../geo/LatLng.js';
 import {LatLngBounds} from '../geo/LatLngBounds.js';
 import {Marker} from '../layer/marker/Marker.js';
+import {builtinHTML, setHTML} from '../dom/TrustedHTML.js';
 /** @import {ControlOptions} from './Control.js' */
 /** @import {MaplairMap} from '../map/Map.js' */
 /** @import {MaplairEvent} from '../core/Events.js' */
@@ -14,7 +15,7 @@ import {Marker} from '../layer/marker/Marker.js';
 /** @import {Layer} from '../layer/Layer.js' */
 /** @import {LayerGroup} from '../layer/LayerGroup.js' */
 
-const searchIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4.5 4.5"/></svg>';
+const searchIcon = /* @__PURE__ */ builtinHTML('<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4.5 4.5"/></svg>');
 
 // the time of the next allowed request to each Nominatim server, shared by all geocoders
 const nextRequests = new Map();
@@ -327,7 +328,7 @@ export class SearchControl extends Control {
 		title = I18n.translate('Search');
 
 		toggle.type = 'button';
-		toggle.innerHTML = searchIcon;
+		setHTML(toggle, searchIcon);
 		toggle.title = title;
 		toggle.setAttribute('aria-label', title);
 
@@ -345,7 +346,10 @@ export class SearchControl extends Control {
 		input.setAttribute('aria-controls', listId);
 
 		reset.type = 'reset';
-		reset.innerHTML = '<span aria-hidden="true">&times;</span>';
+		const sign = document.createElement('span');
+		sign.ariaHidden = 'true';
+		sign.textContent = '×';
+		reset.append(sign);
 		reset.title = I18n.translate('Clear the search');
 		reset.setAttribute('aria-label', reset.title);
 

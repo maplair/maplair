@@ -5,13 +5,14 @@ import {I18n} from '../core/I18n.js';
 import {Circle} from '../layer/vector/Circle.js';
 import {CircleMarker} from '../layer/vector/CircleMarker.js';
 import {LayerGroup} from '../layer/LayerGroup.js';
+import {builtinHTML, setHTML} from '../dom/TrustedHTML.js';
 /** @import {ControlOptions} from './Control.js' */
 /** @import {LocateOptions} from '../map/Map.js' */
 /** @import {LocationEvent, MaplairErrorEvent} from '../core/Events.js' */
 /** @import {PathOptions} from '../layer/vector/Path.js' */
 /** @import {CircleMarkerOptions} from '../layer/vector/CircleMarker.js' */
 
-const locateIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M7 0h2v2.07A6 6 0 0 1 13.93 7H16v2h-2.07A6 6 0 0 1 9 13.93V16H7v-2.07A6 6 0 0 1 2.07 9H0V7h2.07A6 6 0 0 1 7 2.07zm1 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4"/></svg>';
+const locateIcon = /* @__PURE__ */ builtinHTML('<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M7 0h2v2.07A6 6 0 0 1 13.93 7H16v2h-2.07A6 6 0 0 1 9 13.93V16H7v-2.07A6 6 0 0 1 2.07 9H0V7h2.07A6 6 0 0 1 7 2.07zm1 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8m0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4"/></svg>');
 
 /**
  * Options of `LocateControl`.
@@ -89,7 +90,7 @@ export class LocateControl extends Control {
 		container = DomUtil.create('div', `${className} maplair-bar`),
 		button = this._button = DomUtil.create('button', `${className}-button`, container);
 		button.type = 'button';
-		button.innerHTML = this.options.text;
+		setHTML(button, this.options.text);
 		button.title = I18n.translate('Show my location');
 		button.setAttribute('aria-label', button.title);
 

@@ -2,6 +2,7 @@
 import {Control} from './Control.js';
 import * as DomEvent from '../dom/DomEvent.js';
 import * as DomUtil from '../dom/DomUtil.js';
+import {appendHTML, builtinHTML} from '../dom/TrustedHTML.js';
 import {I18n} from '../core/I18n.js';
 /** @import {ControlOptions} from './Control.js' */
 /** @import {MaplairMap} from '../map/Map.js' */
@@ -58,10 +59,12 @@ export class AttributionControl extends Control {
 		super(options);
 		if (this.options.prefix === null) {
 			const title = I18n.translate('A JavaScript library for interactive maps');
-			this.options.prefix = `<a target="_blank" href="https://maplair.org" title="${title}">${mapleLeaf}Maplair</a>`;
+			this.options.prefix = builtinHTML(`<a target="_blank" href="https://maplair.org" title="${title}">${mapleLeaf}Maplair</a>`);
 		}
 
 		this._attributions = {};
+		// the attributions by their text, e.g. `TrustedHTML`
+		this._attributionHTML = {};
 		this._orders = {};
 		this._layerAttributions = new Map();
 		this._shownLayers = new Set();
@@ -158,8 +161,8 @@ export class AttributionControl extends Control {
 	/**
 	 * Adds an attribution text (e.g. `'© OpenStreetMap contributors'`). Attributions
 	 * are sorted by `order` (see the layer option `attributionOrder`), then by the order
-	 * of adding.
-	 * @param {string} text
+	 * of adding. On pages enforcing Trusted Types, HTML is a `TrustedHTML`.
+	 * @param {string|TrustedHTML} text
 	 * @param {number} [order=0]
 	 * @returns {this}
 	 */
@@ -167,6 +170,7 @@ export class AttributionControl extends Control {
 		if (!text) { return this; }
 
 		this._orders[text] = order;
+		this._attributionHTML[text] = text;
 		this._attributions[text] = (this._attributions[text] || 0) + 1;
 
 		this._update();
@@ -176,7 +180,7 @@ export class AttributionControl extends Control {
 
 	/**
 	 * Removes an attribution text.
-	 * @param {string} text
+	 * @param {string|TrustedHTML} text
 	 * @returns {this}
 	 */
 	removeAttribution(text) {
@@ -196,16 +200,22 @@ export class AttributionControl extends Control {
 		const attribs = Object.keys(this._attributions).filter(i => this._attributions[i])
 			.sort((a, b) => this._orders[a] - this._orders[b]);
 
-		const prefixAndAttribs = [];
-
+		const container = this._container;
+		container.replaceChildren();
 		if (this.options.prefix) {
-			prefixAndAttribs.push(this.options.prefix);
+			appendHTML(container, this.options.prefix);
 		}
-		if (attribs.length) {
-			prefixAndAttribs.push(attribs.join(', '));
-		}
-
-		this._container.innerHTML = prefixAndAttribs.join(' <span aria-hidden="true">|</span> ');
+		attribs.forEach((text, i) => {
+			if (i) {
+				container.append(', ');
+			} else if (this.options.prefix) {
+				const separator = document.createElement('span');
+				separator.ariaHidden = 'true';
+				separator.textContent = '|';
+				container.append(' ', separator, ' ');
+			}
+			appendHTML(container, this._attributionHTML[text]);
+		});
 	}
 
 	/**

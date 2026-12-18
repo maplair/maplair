@@ -11,7 +11,7 @@ import * as Util from '../core/Util.js';
  * map's [overlay pane](#map-pane) (`overlayPane`). Overriding this option will cause the layer
  * to be placed on another pane by default. Not effective if the `renderer` option is
  * set (the `renderer` option will override the `pane` option).
- * @property {string|null} [attribution=null] String to be shown in the attribution
+ * @property {string|TrustedHTML|null} [attribution=null] String to be shown in the attribution
  * control, e.g. "© OpenStreetMap contributors". It describes the layer data and is
  * often a legal obligation towards copyright holders and tile providers.
  * @property {number} [attributionOrder=0] The position of the attribution in the

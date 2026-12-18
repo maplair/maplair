@@ -2,12 +2,13 @@ import {Control} from './Control.js';
 import * as DomUtil from '../dom/DomUtil.js';
 import * as DomEvent from '../dom/DomEvent.js';
 import {I18n} from '../core/I18n.js';
+import {builtinHTML, setHTML} from '../dom/TrustedHTML.js';
 /** @import {ControlOptions} from './Control.js' */
 /** @import {MaplairMap} from '../map/Map.js' */
 /** @import {MaplairEvent} from '../core/Events.js' */
 
-const enterIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v2H4v3H2zm7 0h5v5h-2V4H9zM2 9h2v3h3v2H2zm10 0h2v5H9v-2h3z"/></svg>';
-const exitIcon = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 2h2v5H2V5h3zm4 0h2v3h3v2H9zM2 9h5v5H5v-3H2zm7 0h5v2h-3v3H9z"/></svg>';
+const enterIcon = /* @__PURE__ */ builtinHTML('<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v2H4v3H2zm7 0h5v5h-2V4H9zM2 9h2v3h3v2H2zm10 0h2v5H9v-2h3z"/></svg>');
+const exitIcon = /* @__PURE__ */ builtinHTML('<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 2h2v5H2V5h3zm4 0h2v3h3v2H9zM2 9h5v5H5v-3H2zm7 0h5v2h-3v3H9z"/></svg>');
 
 /**
  * Options of `FullscreenControl`.
@@ -192,7 +193,7 @@ export class FullscreenControl extends Control {
 		const fullscreen = this._map.isFullscreen(),
 		title = fullscreen ? I18n.translate('Exit fullscreen') : I18n.translate('View fullscreen');
 
-		this._button.innerHTML = fullscreen ? this.options.exitText : this.options.enterText;
+		setHTML(this._button, fullscreen ? this.options.exitText : this.options.enterText);
 		this._button.title = title;
 		// an action named by what it does next, without aria-pressed, which would contradict the changing label
 		this._button.setAttribute('aria-label', title);

@@ -317,6 +317,12 @@ const layerPopupMethods = {
  * }
  * marker.bindPopup(el);
  * ```
+ *
+ * Pages enforcing [Trusted Types](https://developer.mozilla.org/docs/Web/API/Trusted_Types_API)
+ * (with `require-trusted-types-for 'script'` in their Content Security Policy) pass HTML
+ * content, also of tooltips, icons, controls and attributions, as `TrustedHTML` of their own
+ * policy. Maplair's own markup, like the icons of its controls, goes through its `maplair`
+ * policy, which only passes that markup; allow it with `trusted-types maplair` in the policy.
  */
 export class Popup extends DivOverlay {
 

@@ -1,6 +1,7 @@
 import {Control} from './Control.js';
 import * as DomUtil from '../dom/DomUtil.js';
 import * as DomEvent from '../dom/DomEvent.js';
+import {setHTML} from '../dom/TrustedHTML.js';
 /** @import {ControlOptions} from './Control.js' */
 /** @import {MaplairMap} from '../map/Map.js' */
 
@@ -123,7 +124,7 @@ export class ButtonControl extends Control {
 		button = this._button;
 
 		if (DomUtil.isHTML(content)) {
-			button.innerHTML = content;
+			setHTML(button, content);
 		} else {
 			button.replaceChildren(content);
 		}

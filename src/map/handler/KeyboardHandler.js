@@ -138,7 +138,10 @@ export class KeyboardHandler extends Handler {
 		close.type = 'button';
 		close.popoverTargetElement = help;
 		close.popoverTargetAction = 'hide';
-		close.innerHTML = '<span aria-hidden="true">&times;</span>';
+		const sign = document.createElement('span');
+		sign.ariaHidden = 'true';
+		sign.textContent = '×';
+		close.append(sign);
 		close.title = I18n.translate('Close');
 		close.setAttribute('aria-label', close.title);
 		const list = DomUtil.create('dl', '', help);
