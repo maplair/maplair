@@ -27,7 +27,7 @@ Load Maplair's CSS and the bundle of the elements, then write the map as element
 
 With a bundler, import `maplair/elements` (and `maplair/styles.css`) instead.
 
-The map is drawn into `<maplair-map>` itself. Without a height in your CSS, it's 400 pixels high. Anything inside it that isn't a Maplair element, like a paragraph saying that the map needs JavaScript, is shown until the map is ready.
+The map is drawn into `<maplair-map>` itself. Without a height in your CSS, it's 400 pixels high, set by Maplair's CSS, so the page doesn't shift when the script loads. Anything inside it that isn't a Maplair element, like a paragraph saying that the map needs JavaScript, is shown until the map is ready.
 
 ### Attributes are options
 

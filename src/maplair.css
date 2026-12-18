@@ -114,6 +114,20 @@
 	will-change: transform;
 }
 
+/* <maplair-map> of the custom elements: sized here rather than by their script, so the page doesn't shift when
+   the script loads. Its child elements are configuration, whose content the map shows (e.g. popups): hidden
+   until defined, and once the map is created; other content is the fallback until then (e.g. a static image). */
+
+:where(maplair-map:not([hidden])) {
+	display: block;
+	height: 400px;
+}
+
+maplair-map:not(.maplair-container) > :not(:defined),
+maplair-map.maplair-container > :not([class*="maplair-"]) {
+	display: none;
+}
+
 /* !important to survive host-page resets like `img, svg { max-width: 100% }`, which break the map */
 
 .maplair-container {

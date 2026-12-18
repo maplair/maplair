@@ -471,14 +471,6 @@ function guessValue(value) {
 	return value;
 }
 
-const styleText = `
-:where(maplair-map:not([hidden])) { display: block; height: 400px; }
-/* the child elements are configuration, their content is shown by the instances (e.g. popups); other content
-   is the fallback until the map is created */
-maplair-map.maplair-container > :not([class*="maplair-"]) { display: none; }
-`;
-let styleAdopted = false;
-
 /**
  * The custom elements of Maplair, by name.
  * @type {Map<string, any>}
@@ -494,11 +486,5 @@ export function define(name, Element) {
 	elements.set(name, Element);
 	// not in server-side rendering
 	if (typeof customElements === 'undefined') { return; }
-	if (!styleAdopted) {
-		styleAdopted = true;
-		const style = new CSSStyleSheet();
-		style.replaceSync(styleText);
-		document.adoptedStyleSheets = [style, ...document.adoptedStyleSheets];
-	}
 	if (!customElements.get(name)) { customElements.define(name, Element); }
 }
