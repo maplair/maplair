@@ -56,6 +56,13 @@ describe('Elements', () => {
 			expect(el.offsetHeight).to.equal(400);
 		});
 
+		it('is hidden by the hidden attribute', () => {
+			const el = render('<maplair-map hidden></maplair-map>');
+			expect(el.offsetHeight).to.equal(0);
+			el.hidden = false;
+			expect(el.offsetHeight).to.equal(400);
+		});
+
 		it('fits bounds', () => {
 			const el = render('<maplair-map bounds="46,9 48,13"></maplair-map>');
 			expect(el.map.getBounds().contains(parseBounds('46,9 48,13'))).to.be.true;

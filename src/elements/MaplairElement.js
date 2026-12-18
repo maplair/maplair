@@ -472,7 +472,7 @@ function guessValue(value) {
 }
 
 const styleText = `
-:where(maplair-map) { display: block; height: 400px; }
+:where(maplair-map:not([hidden])) { display: block; height: 400px; }
 /* the child elements are configuration, their content is shown by the instances (e.g. popups); other content
    is the fallback until the map is created */
 maplair-map.maplair-container > :not([class*="maplair-"]) { display: none; }
