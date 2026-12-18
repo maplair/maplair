@@ -9,17 +9,30 @@ Maplair Changelog
 
 Ported from Leaflet (changes without author notice are by [@mourner](https://github.com/mourner))
 
+#### ❇️ New Features
+
+* `flyTo()` and `flyToBounds()` take a `maxDuration` option that caps the automatic flight duration by [@devashish10079](https://github.com/devashish10079) in https://github.com/Leaflet/Leaflet/pull/10710
+* A custom CRS can set `yx` to have its axis order respected in WMS 1.3 tile requests by [@kfir-contributes](https://github.com/kfir-contributes) in https://github.com/Leaflet/Leaflet/pull/10691
+
 #### ♿️ Accessibility
 
 * Holding Space on a marker no longer scrolls the page by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10656
 * A keyboard marker drag keeps going when Shift is released while the arrow key is held by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10660
+* The map panes tutorial uses its captions as text alternatives by [@dnstroupe](https://github.com/dnstroupe) in https://github.com/Leaflet/Leaflet/pull/10708, and the layers control tutorial labels its markers with `alt` by [@ChinesePrince07](https://github.com/ChinesePrince07) in https://github.com/Leaflet/Leaflet/pull/10709
 
 #### 🐞 Bugfixes
 
 * `stop()` keeps the map where an interrupted `flyTo()` is by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10658
 * `flyTo()` doesn't throw when the map container has no size by [@x-labb](https://github.com/x-labb) in https://github.com/Leaflet/Leaflet/pull/10680
 * `setView()` doesn't change the options of the caller, which threw for frozen options by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10671
-* Before the map has a view, keyboard pan and zoom keys are ignored by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10653, the wheel scrolls the page by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10673 and pinch input is ignored by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10674
+* Before the map has a view, keyboard pan and zoom keys are ignored by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10653, the wheel scrolls the page by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10673 and pinch input is ignored by [@aslanmuradov](https://github.com/aslanmuradov) in https://github.com/Leaflet/Leaflet/pull/10674, as are box zoom by [@dhananjay6561](https://github.com/dhananjay6561) in https://github.com/Leaflet/Leaflet/pull/10685 and dragging by [@dhananjay6561](https://github.com/dhananjay6561) in https://github.com/Leaflet/Leaflet/pull/10686
+* No inertial pan starts after the map is removed by [@Jigokuraku01](https://github.com/Jigokuraku01) in https://github.com/Leaflet/Leaflet/pull/10702
+* `getBoundsZoom()` doesn't snap one level too far with a fractional `zoomSnap` by [@farisbasha](https://github.com/farisbasha) in https://github.com/Leaflet/Leaflet/pull/10682
+* `locate({setView: true, maxZoom: 0})` respects `maxZoom: 0` by [@cangen185-sudo](https://github.com/cangen185-sudo) in https://github.com/Leaflet/Leaflet/pull/10695
+* `zoomlevelschange` fires when a layer only limits the minimum zoom by [@shreyanshj10](https://github.com/shreyanshj10) in https://github.com/Leaflet/Leaflet/pull/10690
+* TileLayer: `zoomReverse` tile URLs stay in range with `detectRetina` by [@kohjunhao](https://github.com/kohjunhao) in https://github.com/Leaflet/Leaflet/pull/10714
+* GeoJSON: `resetStyle()` restores the radius of circle markers by [@Alind1007](https://github.com/Alind1007) in https://github.com/Leaflet/Leaflet/pull/10706
+* Canvas: dash patterns with whitespace are handled by [@Alind1007](https://github.com/Alind1007) in https://github.com/Leaflet/Leaflet/pull/10712
 * GridLayer: reset the loading state when the layer is removed by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10659
 * Path: `setStyle()`, `bringToFront()` and `bringToBack()` don't throw or redraw off the map by [@hkwongax](https://github.com/hkwongax) in https://github.com/Leaflet/Leaflet/pull/10664
 * Marker: `setIcon()` moves an open popup and a permanent tooltip by [@turalbabayev](https://github.com/turalbabayev) in https://github.com/Leaflet/Leaflet/pull/10675
