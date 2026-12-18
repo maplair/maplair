@@ -218,7 +218,7 @@ export class MapElement extends MaplairElement {
 		const initial = this.getAttribute('value');
 		this._picked = initial ? parseLatLng(initial) : null;
 		map.on('click', (e) => { this._setPicked(e.latlng, true); });
-		this._updatePicker();
+		this._updatePicker(map);
 	}
 
 	_setPicked(latlng, byUser) {
@@ -230,8 +230,8 @@ export class MapElement extends MaplairElement {
 		}
 	}
 
-	_updatePicker() {
-		const map = this._instance;
+	// `map`: while it's being created, before it's the instance
+	_updatePicker(map = this._instance) {
 		if (map && this.hasAttribute('pick')) {
 			if (this._picked && !this._pickMarker) {
 				this._pickMarker = new Marker(this._picked, {draggable: true, title: this.getAttribute('aria-label') ?? ''})

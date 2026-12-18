@@ -588,6 +588,11 @@ describe('Elements', () => {
 		it('starts with the location of value', () => {
 			const el = render('<form><maplair-map name="location" pick value="3,4" center="0,0" zoom="2"></maplair-map></form>');
 			expect(new FormData(el).get('location')).to.equal('3,4');
+			const map = el.querySelector('maplair-map').map;
+			const markers = [];
+			map.eachLayer((layer) => { if (layer instanceof Marker) { markers.push(layer); } });
+			expect(markers).to.have.length(1);
+			expect(markers[0].getLatLng()).to.eql(new LatLng(3, 4));
 		});
 	});
 });
