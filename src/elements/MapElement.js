@@ -22,7 +22,8 @@ const handlers = ['dragging', 'scrollWheelZoom', 'doubleClickZoom', 'boxZoom', '
  *   ([`MapSync`](#mapsync)).
  * * `reflect-view`: updates the `center` and `zoom` attributes after each move.
  * * `name` and `pick`: a form control picking a location, whose value is `lat,lng`, with
- *   `value` as the initial location, and `required`.
+ *   `value` as the initial location, and `required`. A click picks a location, and so does
+ *   Enter on the focused map, its center; the marker of the location can be dragged.
  *
  * Without `height` in the page's CSS, the map is 400 pixels high. Content other than Maplair
  * elements (e.g. a static image) is the fallback shown until the map is created.
@@ -217,15 +218,23 @@ export class MapElement extends MaplairElement {
 	_initPicker(map) {
 		const initial = this.getAttribute('value');
 		this._picked = initial ? parseLatLng(initial) : null;
-		map.on('click', (e) => { this._setPicked(e.latlng, true); });
+		map.on('click', (e) => { this._pick(e.latlng); });
+		map.on('keydown', (e) => {
+			// on the map itself, not e.g. on a marker or a control
+			if (e.originalEvent.key === 'Enter' && e.originalEvent.target === this) { this._pick(map.getCenter()); }
+		});
 		this._updatePicker(map);
+	}
+
+	_pick(latlng) {
+		this._setPicked(latlng, true);
 	}
 
 	_setPicked(latlng, byUser) {
 		this._picked = latlng;
 		this._updatePicker();
 		if (byUser) {
-			this.dispatchEvent(new Event('input', {bubbles: true}));
+			this.dispatchEvent(new InputEvent('input', {bubbles: true}));
 			this.dispatchEvent(new Event('change', {bubbles: true}));
 		}
 	}

@@ -585,6 +585,16 @@ describe('Elements', () => {
 			expect(map.value).to.equal('');
 		});
 
+		it('picks the center with Enter on the map', () => {
+			const el = render('<form><maplair-map name="location" pick center="1,2" zoom="2"></maplair-map></form>');
+			const map = el.querySelector('maplair-map'), input = vi.fn();
+			map.addEventListener('input', input);
+			map.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+			expect(map.value).to.equal('1,2');
+			expect(input).toHaveBeenCalledOnce();
+			expect(input.mock.calls[0][0]).to.be.instanceOf(InputEvent);
+		});
+
 		it('starts with the location of value', () => {
 			const el = render('<form><maplair-map name="location" pick value="3,4" center="0,0" zoom="2"></maplair-map></form>');
 			expect(new FormData(el).get('location')).to.equal('3,4');
