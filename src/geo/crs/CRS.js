@@ -37,6 +37,12 @@ import * as Util from '../../core/Util.js';
  */
 export class CRS {
 	/**
+	 * Whether the CRS officially lists the y axis (northing or latitude) first, e.g.
+	 * EPSG:4326. Used for WMS 1.3 requests.
+	 * @type {boolean}
+	 */
+	static yx = false;
+	/**
 	 * The projection of the CRS.
 	 * @type {Projection|undefined}
 	 */

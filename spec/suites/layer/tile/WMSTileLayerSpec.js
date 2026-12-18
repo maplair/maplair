@@ -1,5 +1,5 @@
 import {expect, vi} from 'vite-plus/test';
-import {EPSG4326, MaplairMap, Point, WMSTileLayer} from 'maplair';
+import {EPSG3857, EPSG4326, MaplairMap, Point, WMSTileLayer} from 'maplair';
 import {createContainer, removeMapContainer} from '../../SpecHelper.js';
 
 describe('WMSTileLayer', () => {
@@ -126,6 +126,21 @@ describe('WMSTileLayer', () => {
 			layer.setParams({elevation: 0});
 			expect(getParams().get('styles')).to.equal('');
 			expect(getParams().get('elevation')).to.equal('0');
+		});
+
+		it('uses the axis order of a custom CRS only for WMS 1.3', () => {
+			class NorthEastCRS extends EPSG3857 {
+				static code = 'TEST:NE';
+				static yx = true;
+			}
+			const layer = new WMSTileLayer('/wms', {crs: NorthEastCRS}).addTo(map);
+			const coords = Object.assign(new Point(1, 0), {z: 2});
+			const getBbox = () => new URL(layer.getTileUrl(coords)).searchParams.get('bbox');
+			const [minX, minY, maxX, maxY] = getBbox().split(',');
+			expect(minX).not.to.equal(minY);
+
+			layer.setParams({version: '1.3.0'});
+			expect(getBbox()).to.equal([minY, minX, maxY, maxX].join(','));
 		});
 
 		it('updates the projection param and BBOX axis order on version change', () => {

@@ -16,6 +16,8 @@ import {Transformation} from '../../geometry/Transformation.js';
 export class EPSG4326 extends EarthCRS {
 	/** @type {string} */
 	static code = 'EPSG:4326';
+	/** @type {boolean} */
+	static yx = true;
 	/** @type {Projection} */
 	static projection = LonLatProjection;
 	/** @type {Transformation} */
