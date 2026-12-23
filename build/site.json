@@ -2,9 +2,9 @@
 	"latest_maplair_version": "4.10.0",
 	"cartocdn_key": "cb1_2i38_1_bb6349bf813f7d7c3fe79a8c",
 	"latest_maplair_integrity": {
-		"css": "sha384-jeAkE8SEMKKmKelkCVVbczDjpdyrEGugMDahOj1U0kWX78pd+T3GbPlVHy2dUdEy",
-		"js": "sha384-XvasYlPkSEsE84mkXNvZZt+OO0nWJPOxC+yAP7omh7OnjHcnAbV7EQV5HiTDWGmV",
-		"global": "sha384-tVp77dUp5/NZhdMbJfCVeFw2PNzyYB6I1FUPCBtVFKYV1T6JLAimHC7gevXRpkKk",
-		"elements": "sha384-WHIuOrMiZDG0nOM/8sMdjjvzeB3o5AUyGmVI6HRA9+6WkPyZeY+PjFQoBh3mBi4y"
+		"css": "sha384-9l/1WG6MFtIudqZ3KSjTiu1Jd8e7SCr0nExt0BtsnbNqufH8l9rADns+LzMbtqBW",
+		"js": "sha384-5MiRHAegYG25ZA09u3e2PhpONtEysmWWsF+DUIjN9L9UwL+WT0rcjQl9pj4RE7AO",
+		"global": "sha384-Mzn3Ah8HB5JLxdYzHUwLq2TTTPwZHodL9LuwBVluvjsHrunifI7nl7fRkyFoH4WH",
+		"elements": "sha384-/NXHoCA5T7qxTvpNNCCzygOZa/S4gnYetNBTOlsGs5LJLvz7JyKI0iQwp2zK1rcg"
 	}
 }
