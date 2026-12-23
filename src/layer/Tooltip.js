@@ -262,11 +262,13 @@ const layerTooltipMethods = {
 		const removed = type === 'layerremove';
 		// like the other focus listeners, only while the group is on the map, where the tooltip can open
 		if (removed || this._map) { this._addFocusListenersOnLayer(layer, removed); }
-		if (removed && this._tooltip?._source === layer) { this.closeTooltip(); }
 	},
 
 	_addFocusListenersOnLayer(layer, remove) {
 		layer.eachLayer?.(child => this._addFocusListenersOnLayer(child, remove));
+
+		// the source can be a nested member, e.g. a marker in a GeoJSON MultiPoint
+		if (remove && this._tooltip?._source === layer) { this.closeTooltip(); }
 
 		const el = typeof layer.getElement === 'function' && layer.getElement();
 		if (el) {
