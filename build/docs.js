@@ -615,6 +615,7 @@ let html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
 <meta name="color-scheme" content="light dark">
 <title>API reference – Maplair ${escape(pkg.version)}</title>
 <link rel="icon" type="image/svg+xml" href="docs/images/favicon.svg">
