@@ -108,7 +108,10 @@ const warnedEvents = new Set();
  * The event object of tile events.
  * @typedef {object} TileEvent
  * @property {HTMLElement} tile The tile element (image).
- * @property {Point} coords Point object with the tile's `x`, `y`, and `z` (zoom level) coordinates.
+ * @property {Point} coords The tile's `x`, `y`, and `z` coordinates in the layer's grid.
+ * For a [`TileLayer`](#tilelayer), `coords.z` can differ from the `{z}` in the tile URL, for example
+ * when [`zoomOffset`](#tilelayer-zoomoffset), [`zoomReverse`](#tilelayer-zoomreverse), or
+ * [`detectRetina`](#tilelayer-detectretina) changes the requested zoom.
  * @extends MaplairEvent
  */
 
