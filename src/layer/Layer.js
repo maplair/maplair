@@ -209,7 +209,7 @@ const mapLayerMethods = {
 		if (this.options.maxZoom === undefined && this._layersMaxZoom !== undefined && this.getZoom() > this._layersMaxZoom) {
 			this.setZoom(this._layersMaxZoom);
 		}
-		if (this.options.minZoom === undefined && this._layersMinZoom && this.getZoom() < this._layersMinZoom) {
+		if (this.options.minZoom === undefined && this._layersMinZoom !== undefined && this.getZoom() < this._layersMinZoom) {
 			this.setZoom(this._layersMinZoom);
 		}
 	}
