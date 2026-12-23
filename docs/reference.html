@@ -634,6 +634,9 @@ finger during touch for it to be considered a valid tap.</p>
 <tr id="maplairmap-layeradd"><span id="map-layeradd"></span><td><code>layeradd</code></td><td><code><a href="#layerevent">LayerEvent</a></code></td><td>Fired when a new layer is added to the map.</td></tr>
 <tr id="maplairmap-layerremove"><span id="map-layerremove"></span><td><code>layerremove</code></td><td><code><a href="#layerevent">LayerEvent</a></code></td><td>Fired when some layer is removed from the map.</td></tr>
 <tr id="maplairmap-zoomlevelschange"><span id="map-zoomlevelschange"></span><td><code>zoomlevelschange</code></td><td><code><a href="#maplairevent">MaplairEvent</a></code></td><td>Fired when the number of zoomlevels on the map is changed due to adding or removing a layer.</td></tr>
+<tr id="maplairmap-popupopen"><span id="map-popupopen"></span><td><code>popupopen</code></td><td><code><a href="#popupevent">PopupEvent</a></code></td><td>Fired when a popup is opened in the map.</td></tr>
+<tr id="maplairmap-popupclose"><span id="map-popupclose"></span><td><code>popupclose</code></td><td><code><a href="#popupevent">PopupEvent</a></code></td><td>Fired when a popup in the map is closed.</td></tr>
+<tr id="maplairmap-autopanstart"><span id="map-autopanstart"></span><td><code>autopanstart</code></td><td><code><a href="#maplairevent">MaplairEvent</a></code></td><td>Fired when the map starts autopanning when opening a popup.</td></tr>
 <tr id="maplairmap-tooltipopen"><span id="map-tooltipopen"></span><td><code>tooltipopen</code></td><td><code><a href="#tooltipevent">TooltipEvent</a></code></td><td>Fired when a tooltip is opened in the map.</td></tr>
 <tr id="maplairmap-tooltipclose"><span id="map-tooltipclose"></span><td><code>tooltipclose</code></td><td><code><a href="#tooltipevent">TooltipEvent</a></code></td><td>Fired when a tooltip in the map is closed.</td></tr>
 <tr id="maplairmap-rotate"><span id="map-rotate"></span><td><code>rotate</code></td><td><code><a href="#maplairevent">MaplairEvent</a></code></td><td>Fired when the bearing of the map changes, see <code>setBearing()</code>. <span class="module">(<code>maplair/map-rotation</code>)</span></td></tr></tbody></table></div>
@@ -833,6 +836,15 @@ event took place.</p>
     layer.bindPopup('Hello');
 });
 </code></pre>
+</td></tr>
+<tr id="maplairmap-openpopup"><span id="map-openpopup"></span><td><code>openPopup(popup: <a href="#popup">Popup</a> | DivOverlayContent, latlng?: <a href="#latlngexpression">LatLngExpression</a>, options?: <a href="#popup-option">PopupOptions</a>)</code></td><td><code>this</code></td><td><p>Opens the specified popup while closing the previously opened (to make sure only
+one is opened at one time for usability).</p>
+<p>Alternatively, creates a popup with the specified content and options and opens
+it in the given point on a map. String content is rendered as HTML; sanitize
+untrusted input or pass an <code>HTMLElement</code> with safe <code>textContent</code> instead.</p>
+<dl class="params"><dt><code>popup</code></dt><dd>The popup, or the content of a new popup.</dd></dl></td></tr>
+<tr id="maplairmap-closepopup"><span id="map-closepopup"></span><td><code>closePopup(popup?: <a href="#popup">Popup</a>, …args: any[])</code></td><td><code>this</code></td><td><p>Closes the popup previously opened with <a href="#map-openpopup">openPopup</a> (or the
+given one).</p>
 </td></tr>
 <tr id="maplairmap-opentooltip"><span id="map-opentooltip"></span><td><code>openTooltip(tooltip: <a href="#tooltip">Tooltip</a> | DivOverlayContent, latlng?: <a href="#latlngexpression">LatLngExpression</a>, options?: <a href="#tooltip-option">TooltipOptions</a>)</code></td><td><code>this</code></td><td><p>Opens the specified tooltip.</p>
 <p>Alternatively, creates a tooltip with the specified content and options and
@@ -1160,7 +1172,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="marker-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="marker-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -1425,7 +1437,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="divoverlay-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="divoverlay-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -1650,6 +1662,11 @@ if ('setHTML' in el) {
 }
 marker.bindPopup(el);
 </code></pre>
+<p>Pages enforcing <a href="https://developer.mozilla.org/docs/Web/API/Trusted_Types_API">Trusted Types</a>
+(with <code>require-trusted-types-for 'script'</code> in their Content Security Policy) pass HTML
+content, also of tooltips, icons, controls and attributions, as <code>TrustedHTML</code> of their own
+policy. Maplair's own markup, like the icons of its controls, goes through its <code>maplair</code>
+policy, which only passes that markup; allow it with <code>trusted-types maplair</code> in the policy.</p>
 
 <h3 id="popup-constructor">Constructor</h3>
 <div class="table"><table><thead><tr><th scope="col">Constructor</th><th scope="col">Description</th></tr></thead><tbody><tr><td><code>new Popup(options?: <a href="#popup-option">PopupOptions</a> | undefined, source?: <a href="#layer">Layer</a> | undefined)</code></td><td><p>Instantiates a <a href="#popup"><code>Popup</code></a> object given an optional <code>options</code> object that describes
@@ -1744,7 +1761,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="popup-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="popup-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -2043,7 +2060,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="tooltip-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="tooltip-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -2403,7 +2420,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="tilelayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="tilelayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -2766,7 +2783,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="wmstilelayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="wmstilelayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -3053,7 +3070,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="imageoverlay-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="imageoverlay-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -3336,7 +3353,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="videooverlay-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="videooverlay-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -3756,7 +3773,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="heatlayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="heatlayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -3998,7 +4015,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="path-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="path-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -4281,7 +4298,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="polyline-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="polyline-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -4593,7 +4610,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="polygon-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="polygon-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -5090,7 +5107,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="circle-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="circle-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -5365,7 +5382,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="circlemarker-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="circlemarker-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -5747,7 +5764,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="canvas-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="canvas-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -6337,7 +6354,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="markerclustergroup-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="markerclustergroup-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -6622,7 +6639,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="geojson-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="geojson-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -7069,7 +7086,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="gridlayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="gridlayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -7381,7 +7398,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="vectortilelayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="vectortilelayer-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -8294,11 +8311,11 @@ the order of adding.</p>
 <h3 id="attributioncontrol-method">Methods</h3>
 <div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead><tbody><tr id="attributioncontrol-setprefix"><span id="control-attribution-setprefix"></span><td><code>setPrefix(prefix: string | false)</code></td><td><code>this</code></td><td><p>The HTML text shown before the attributions. Pass <code>false</code> to disable.</p>
 </td></tr>
-<tr id="attributioncontrol-addattribution"><span id="control-attribution-addattribution"></span><td><code>addAttribution(text: string, order?: number)</code></td><td><code>this</code></td><td><p>Adds an attribution text (e.g. <code>'© OpenStreetMap contributors'</code>). Attributions
+<tr id="attributioncontrol-addattribution"><span id="control-attribution-addattribution"></span><td><code>addAttribution(text: string | TrustedHTML, order?: number)</code></td><td><code>this</code></td><td><p>Adds an attribution text (e.g. <code>'© OpenStreetMap contributors'</code>). Attributions
 are sorted by <code>order</code> (see the layer option <code>attributionOrder</code>), then by the order
-of adding.</p>
+of adding. On pages enforcing Trusted Types, HTML is a <code>TrustedHTML</code>.</p>
 </td></tr>
-<tr id="attributioncontrol-removeattribution"><span id="control-attribution-removeattribution"></span><td><code>removeAttribution(text: string)</code></td><td><code>this</code></td><td><p>Removes an attribution text.</p>
+<tr id="attributioncontrol-removeattribution"><span id="control-attribution-removeattribution"></span><td><code>removeAttribution(text: string | TrustedHTML)</code></td><td><code>this</code></td><td><p>Removes an attribution text.</p>
 </td></tr></tbody></table></div>
 <details class="inherited"><summary>Methods inherited from <a href="#control">Control</a></summary><div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead><tbody><tr id="attributioncontrol-inherited-getposition"><td><code>getPosition()</code></td><td><code>string</code></td><td><p>Returns the position of the control.</p>
 </td></tr>
@@ -9840,6 +9857,8 @@ which build maps from HTML, without JavaScript:</p>
 </code></pre>
 <p>An element creates its Maplair instance (e.g. a <a href="#marker"><code>Marker</code></a>) when connected, adds it to the
 map or layer of the nearest Maplair element around it, and removes it when disconnected.
+Moving an element with <a href="https://developer.mozilla.org/docs/Web/API/Element/moveBefore"><code>moveBefore()</code></a>
+keeps its instance, e.g. the view of a map.
 The attributes are the options of the class in kebab-case (<code>maxZoom</code> → <code>max-zoom</code>),
 parsed by the type of their default: numbers, booleans (present, or <code>&quot;false&quot;</code>), strings,
 and JSON for objects and arrays. Coordinates are written as <code>lat,lng</code>, lists of them
@@ -9847,7 +9866,9 @@ separated by spaces, bounds as <code>south,west north,east</code>, pixel points 
 an attribute updates the instance (with a setter like <code>setLatLng()</code>, or by recreating it).</p>
 <p>Maplair events are dispatched on the element as bubbling DOM events prefixed with
 <code>maplair-</code> (e.g. <code>maplair-click</code>), with the Maplair event as <code>detail</code>;
-<code>maplair-ready</code> is dispatched once the instance has been created.</p>
+<code>maplair-ready</code> is dispatched once the instance has been created, from when on the element
+matches the <a href="https://developer.mozilla.org/docs/Web/CSS/:state">custom state</a> <code>:state(ready)</code>,
+e.g. to show a placeholder until then: <code>maplair-map:not(:state(ready)) { background: #eee; }</code>.</p>
 <p>Where HTML ends, code takes over: <a href="#maplairelement-instance"><code>instance</code></a> (also <code>map</code>,
 <code>layer</code> or <code>control</code>, depending on the element) is the Maplair instance, and
 <a href="#maplairelement-whenready"><code>whenReady()</code></a> resolves with it.</p>
@@ -9857,6 +9878,7 @@ an attribute updates the instance (with a setter like <code>setLatLng()</code>, 
 </td></tr>
 <tr id="maplairelement-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="maplairelement-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="maplairelement-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="maplairelement-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="maplairelement-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="maplairelement-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -9911,7 +9933,9 @@ parameters.</li>
 (<a href="#mapsync"><code>MapSync</code></a>).</li>
 <li><code>reflect-view</code>: updates the <code>center</code> and <code>zoom</code> attributes after each move.</li>
 <li><code>name</code> and <code>pick</code>: a form control picking a location, whose value is <code>lat,lng</code>, with
-<code>value</code> as the initial location, and <code>required</code>.</li>
+<code>value</code> as the initial location, and <code>required</code>. A click picks a location, and so does
+Enter on the focused map, its center; the marker of the location can be dragged. In a
+disabled <code>&lt;fieldset&gt;</code>, the location can't be changed.</li>
 </ul>
 <p>Without <code>height</code> in the page's CSS, the map is 400 pixels high. Content other than Maplair
 elements (e.g. a static image) is the fallback shown until the map is created.</p>
@@ -9923,12 +9947,14 @@ elements (e.g. a static image) is the fallback shown until the map is created.</
 <tr id="mapelement-update"><td><code>update(name: any, value: any)</code></td><td><code>boolean</code></td><td></td></tr>
 <tr id="mapelement-attachchild"><td><code>attachChild(child: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="mapelement-detachchild"><td><code>detachChild(child: any)</code></td><td><code>void</code></td><td></td></tr>
+<tr id="mapelement-formdisabledcallback"><td><code>formDisabledCallback(disabled: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="mapelement-formresetcallback"><td><code>formResetCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="mapelement-formstaterestorecallback"><td><code>formStateRestoreCallback(state: any)</code></td><td><code>void</code></td><td></td></tr></tbody></table></div>
 <details class="inherited"><summary>Methods inherited from <a href="#maplairelement">MaplairElement</a></summary><div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead><tbody><tr id="mapelement-inherited-whenready"><td><code>whenReady()</code></td><td><code>Promise&lt;any&gt;</code></td><td><p>Returns a promise resolving with the instance, once it has been created.</p>
 </td></tr>
 <tr id="mapelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="mapelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="mapelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="mapelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="mapelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="mapelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -9978,6 +10004,7 @@ group. Common attributes besides the options of the layer:</p>
 </td></tr>
 <tr id="layerelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layerelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="layerelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layerelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layerelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layerelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10017,6 +10044,7 @@ OpenStreetMap, <code>opentopomap</code>).</p>
 </td></tr>
 <tr id="tilelayerelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="tilelayerelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="tilelayerelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="tilelayerelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="tilelayerelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="tilelayerelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10051,6 +10079,7 @@ changing them requests new tiles.</p>
 </td></tr>
 <tr id="wmslayerelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="wmslayerelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="wmslayerelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="wmslayerelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="wmslayerelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="wmslayerelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10083,6 +10112,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="markerelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="markerelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="markerelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="markerelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="markerelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="markerelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10115,6 +10145,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="circlemarkerelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="circlemarkerelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="circlemarkerelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="circlemarkerelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="circlemarkerelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="circlemarkerelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10147,6 +10178,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="circleelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="circleelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="circleelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="circleelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="circleelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="circleelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10178,6 +10210,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="polylineelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="polylineelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="polylineelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="polylineelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="polylineelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="polylineelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10210,6 +10243,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="polygonelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="polygonelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="polygonelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="polygonelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="polygonelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="polygonelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10241,6 +10275,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="rectangleelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="rectangleelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="rectangleelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="rectangleelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="rectangleelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="rectangleelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10287,6 +10322,7 @@ template of HTML.</li>
 </td></tr>
 <tr id="geojsonelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="geojsonelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="geojsonelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="geojsonelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="geojsonelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="geojsonelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10319,6 +10355,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="heatlayerelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="heatlayerelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="heatlayerelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="heatlayerelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="heatlayerelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="heatlayerelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10351,6 +10388,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="imageoverlayelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="imageoverlayelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="imageoverlayelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="imageoverlayelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="imageoverlayelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="imageoverlayelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10383,6 +10421,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="videooverlayelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="videooverlayelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="videooverlayelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="videooverlayelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="videooverlayelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="videooverlayelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10415,6 +10454,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="svgoverlayelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="svgoverlayelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="svgoverlayelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="svgoverlayelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="svgoverlayelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="svgoverlayelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10448,6 +10488,7 @@ named for the layers control.</p>
 </td></tr>
 <tr id="layergroupelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layergroupelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="layergroupelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layergroupelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layergroupelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layergroupelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10480,6 +10521,7 @@ path style attributes (e.g. <code>color</code>) apply to all members.</p>
 </td></tr>
 <tr id="featuregroupelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="featuregroupelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="featuregroupelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="featuregroupelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="featuregroupelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="featuregroupelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10512,6 +10554,7 @@ child marker elements.</p>
 </td></tr>
 <tr id="markerclusterelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="markerclusterelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="markerclusterelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="markerclusterelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="markerclusterelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="markerclusterelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10545,6 +10588,7 @@ popup), bound to the layer of the parent element (e.g. <code>&lt;maplair-marker&
 </td></tr>
 <tr id="popupelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="popupelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="popupelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="popupelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="popupelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="popupelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10585,6 +10629,7 @@ layer of the parent element, or inside <code>&lt;maplair-map&gt;</code> at <code
 </td></tr>
 <tr id="tooltipelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="tooltipelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="tooltipelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="tooltipelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="tooltipelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="tooltipelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10622,6 +10667,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="imageiconelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="imageiconelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="imageiconelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="imageiconelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="imageiconelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="imageiconelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10656,6 +10702,7 @@ inline <code>&lt;svg&gt;</code>), retried when the children change.</p>
 </td></tr>
 <tr id="diviconelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="diviconelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="diviconelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="diviconelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="diviconelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="diviconelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10686,6 +10733,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="svgiconelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="svgiconelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="svgiconelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="svgiconelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="svgiconelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="svgiconelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10720,6 +10768,7 @@ inline <code>&lt;svg&gt;</code>), retried when the children change.</p>
 </td></tr>
 <tr id="controlelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="controlelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="controlelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="controlelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="controlelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="controlelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10754,6 +10803,7 @@ inline <code>&lt;svg&gt;</code>), retried when the children change.</p>
 </td></tr>
 <tr id="zoomcontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="zoomcontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="zoomcontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="zoomcontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="zoomcontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="zoomcontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10787,6 +10837,7 @@ inline <code>&lt;svg&gt;</code>), retried when the children change.</p>
 </td></tr>
 <tr id="scalecontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="scalecontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="scalecontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="scalecontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="scalecontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="scalecontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10820,6 +10871,7 @@ inline <code>&lt;svg&gt;</code>), retried when the children change.</p>
 </td></tr>
 <tr id="attributioncontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="attributioncontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="attributioncontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="attributioncontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="attributioncontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="attributioncontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10857,6 +10909,7 @@ of the map with a <code>name</code>, the ones with <code>base</code> as base lay
 </td></tr>
 <tr id="layerscontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layerscontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="layerscontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layerscontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layerscontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="layerscontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10887,6 +10940,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="fullscreencontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="fullscreencontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="fullscreencontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="fullscreencontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="fullscreencontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="fullscreencontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10920,6 +10974,7 @@ inline <code>&lt;svg&gt;</code>), retried when the children change.</p>
 </td></tr>
 <tr id="locatecontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="locatecontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="locatecontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="locatecontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="locatecontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="locatecontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10958,6 +11013,7 @@ child layer element, e.g. a <code>&lt;maplair-tile-layer&gt;</code>.</p>
 </td></tr>
 <tr id="minimapcontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="minimapcontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="minimapcontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="minimapcontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="minimapcontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="minimapcontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -10990,6 +11046,7 @@ with <code>layers</code> (its selector) by the feature property <code>property</
 </td></tr>
 <tr id="searchcontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="searchcontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="searchcontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="searchcontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="searchcontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="searchcontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -11023,6 +11080,7 @@ the map's <code>&lt;maplair-classification&gt;</code> elements.</p>
 </td></tr>
 <tr id="legendcontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="legendcontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="legendcontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="legendcontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="legendcontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="legendcontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -11060,6 +11118,7 @@ by spaces) or the times of <code>interval</code>; its child layer elements (e.g.
 </td></tr>
 <tr id="timecontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="timecontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="timecontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="timecontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="timecontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="timecontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -11091,6 +11150,7 @@ layer elements of the selectors <code>left</code> and <code>right</code>.</p>
 </td></tr>
 <tr id="sidebysidecontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="sidebysidecontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="sidebysidecontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="sidebysidecontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="sidebysidecontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="sidebysidecontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -11122,6 +11182,7 @@ child elements are recreated with it.</p>
 </td></tr>
 <tr id="textcontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="textcontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="textcontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="textcontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="textcontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="textcontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -11154,6 +11215,7 @@ element; clicking it dispatches <code>maplair-click</code> on the element.</p>
 </td></tr>
 <tr id="buttoncontrolelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="buttoncontrolelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="buttoncontrolelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="buttoncontrolelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="buttoncontrolelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="buttoncontrolelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -11187,6 +11249,7 @@ parent element, with its child <code>&lt;button&gt;</code> elements as items; ch
 </td></tr>
 <tr id="contextmenuelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="contextmenuelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="contextmenuelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="contextmenuelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="contextmenuelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="contextmenuelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -11224,6 +11287,7 @@ the feature count.</p>
 </td></tr>
 <tr id="classificationelement-inherited-connectedcallback"><td><code>connectedCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="classificationelement-inherited-disconnectedcallback"><td><code>disconnectedCallback()</code></td><td><code>void</code></td><td></td></tr>
+<tr id="classificationelement-inherited-connectedmovecallback"><td><code>connectedMoveCallback()</code></td><td><code>void</code></td><td></td></tr>
 <tr id="classificationelement-inherited-attributechangedcallback"><td><code>attributeChangedCallback(name: any, oldValue: any, value: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="classificationelement-inherited-addeventlistener"><td><code>addEventListener(type: any, listener: any, options: any)</code></td><td><code>void</code></td><td></td></tr>
 <tr id="classificationelement-inherited-recreate"><td><code>recreate()</code></td><td><code>void</code></td><td><p>Recreates the instance, e.g. after changing an attribute without a setter; the
@@ -11802,7 +11866,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="layer-attribution"><span id="layeroptions-attribution"></span><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="layer-attribution"><span id="layeroptions-attribution"></span><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -11990,7 +12054,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="interactivelayeroptions-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="interactivelayeroptions-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -12139,7 +12203,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="blanketoverlay-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="blanketoverlay-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -12316,7 +12380,7 @@ map's <a href="#map-pane">overlay pane</a> (<code>overlayPane</code>). Overridin
 to be placed on another pane by default. Not effective if the <code>renderer</code> option is
 set (the <code>renderer</code> option will override the <code>pane</code> option).</p>
 </td></tr>
-<tr id="renderer-inherited-attribution"><td><code>attribution</code></td><td><code>string|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
+<tr id="renderer-inherited-attribution"><td><code>attribution</code></td><td><code>string|TrustedHTML|null</code></td><td><code>null</code></td><td><p>String to be shown in the attribution
 control, e.g. &quot;© OpenStreetMap contributors&quot;. It describes the layer data and is
 often a legal obligation towards copyright holders and tile providers.</p>
 </td></tr>
@@ -12522,7 +12586,10 @@ CRS's <code>wrapLat</code> and <code>wrapLng</code> properties, if they are outs
 <tr id="crs-wraplatlngbounds"><td><code>wrapLatLngBounds(bounds: <a href="#latlngboundsexpression">LatLngBoundsExpression</a>)</code></td><td><code><a href="#latlngbounds">LatLngBounds</a></code></td><td><p>Returns a <a href="#latlngbounds"><code>LatLngBounds</code></a> with the same size as the given one, ensuring
 that its center is within the CRS's bounds.</p>
 </td></tr></tbody></table></div>
-<div class="table"><table><thead><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr id="crs-projection"><td><code>projection</code></td><td><code><a href="#projection">Projection</a> | undefined</code></td><td><p>The projection of the CRS.</p>
+<div class="table"><table><thead><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr id="crs-yx"><td><code>yx</code></td><td><code>boolean</code></td><td><p>Whether the CRS officially lists the y axis (northing or latitude) first, e.g.
+EPSG:4326. Used for WMS 1.3 requests.</p>
+</td></tr>
+<tr id="crs-projection"><td><code>projection</code></td><td><code><a href="#projection">Projection</a> | undefined</code></td><td><p>The projection of the CRS.</p>
 </td></tr>
 <tr id="crs-transformation"><td><code>transformation</code></td><td><code><a href="#transformation">Transformation</a> | undefined</code></td><td><p>The transformation of projected coordinates into pixel coordinates at zoom 0.</p>
 </td></tr>
@@ -12750,13 +12817,15 @@ propagated the event to its event parent.</p>
 </td></tr>
 <tr id="locationevent-accuracy"><td><code>accuracy</code></td><td><code>number</code></td><td><p>Accuracy of location in meters.</p>
 </td></tr>
-<tr id="locationevent-altitude"><td><code>altitude</code></td><td><code>number</code></td><td><p>Height of the position above the WGS84 ellipsoid in meters.</p>
+<tr id="locationevent-altitude"><td><code>altitude</code></td><td><code>number</code></td><td><p>Height of the position above the WGS84 ellipsoid in meters,
+if the device reports it.</p>
 </td></tr>
-<tr id="locationevent-altitudeaccuracy"><td><code>altitudeAccuracy</code></td><td><code>number</code></td><td><p>Accuracy of altitude in meters.</p>
+<tr id="locationevent-altitudeaccuracy"><td><code>altitudeAccuracy</code></td><td><code>number</code></td><td><p>Accuracy of altitude in meters, if the device reports it.</p>
 </td></tr>
-<tr id="locationevent-heading"><td><code>heading</code></td><td><code>number</code></td><td><p>The direction of travel in degrees counting clockwise from true North.</p>
+<tr id="locationevent-heading"><td><code>heading</code></td><td><code>number</code></td><td><p>The direction of travel in degrees counting clockwise from true
+North, if the device reports it.</p>
 </td></tr>
-<tr id="locationevent-speed"><td><code>speed</code></td><td><code>number</code></td><td><p>Current velocity in meters per second.</p>
+<tr id="locationevent-speed"><td><code>speed</code></td><td><code>number</code></td><td><p>Current velocity in meters per second, if the device reports it.</p>
 </td></tr>
 <tr id="locationevent-timestamp"><td><code>timestamp</code></td><td><code>number</code></td><td><p>The time when the position was acquired.</p>
 </td></tr></tbody></table></div>
@@ -12871,7 +12940,10 @@ propagated the event to its event parent.</p>
 <h3 id="tileevent-property">Properties</h3>
 <div class="table"><table><thead><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr id="tileevent-tile"><td><code>tile</code></td><td><code>HTMLElement</code></td><td><p>The tile element (image).</p>
 </td></tr>
-<tr id="tileevent-coords"><td><code>coords</code></td><td><code><a href="#point">Point</a></code></td><td><p>Point object with the tile's <code>x</code>, <code>y</code>, and <code>z</code> (zoom level) coordinates.</p>
+<tr id="tileevent-coords"><td><code>coords</code></td><td><code><a href="#point">Point</a></code></td><td><p>The tile's <code>x</code>, <code>y</code>, and <code>z</code> coordinates in the layer's grid.
+For a <a href="#tilelayer"><code>TileLayer</code></a>, <code>coords.z</code> can differ from the <code>{z}</code> in the tile URL, for example
+when <a href="#tilelayer-zoomoffset"><code>zoomOffset</code></a>, <a href="#tilelayer-zoomreverse"><code>zoomReverse</code></a>, or
+<a href="#tilelayer-detectretina"><code>detectRetina</code></a> changes the requested zoom.</p>
 </td></tr></tbody></table></div>
 <details class="inherited"><summary>Properties inherited from <a href="#maplairevent">MaplairEvent</a></summary><div class="table"><table><thead><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr id="tileevent-inherited-type"><td><code>type</code></td><td><code>string</code></td><td><p>The event type (e.g. <code>'click'</code>).</p>
 </td></tr>
@@ -12895,7 +12967,10 @@ propagated the event to its event parent.</p>
 </td></tr></tbody></table></div>
 <details class="inherited"><summary>Properties inherited from <a href="#tileevent">TileEvent</a></summary><div class="table"><table><thead><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr id="tileerrorevent-inherited-tile"><td><code>tile</code></td><td><code>HTMLElement</code></td><td><p>The tile element (image).</p>
 </td></tr>
-<tr id="tileerrorevent-inherited-coords"><td><code>coords</code></td><td><code><a href="#point">Point</a></code></td><td><p>Point object with the tile's <code>x</code>, <code>y</code>, and <code>z</code> (zoom level) coordinates.</p>
+<tr id="tileerrorevent-inherited-coords"><td><code>coords</code></td><td><code><a href="#point">Point</a></code></td><td><p>The tile's <code>x</code>, <code>y</code>, and <code>z</code> coordinates in the layer's grid.
+For a <a href="#tilelayer"><code>TileLayer</code></a>, <code>coords.z</code> can differ from the <code>{z}</code> in the tile URL, for example
+when <a href="#tilelayer-zoomoffset"><code>zoomOffset</code></a>, <a href="#tilelayer-zoomreverse"><code>zoomReverse</code></a>, or
+<a href="#tilelayer-detectretina"><code>detectRetina</code></a> changes the requested zoom.</p>
 </td></tr></tbody></table></div></details>
 <details class="inherited"><summary>Properties inherited from <a href="#maplairevent">MaplairEvent</a></summary><div class="table"><table><thead><tr><th scope="col">Property</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody><tr id="tileerrorevent-inherited-type"><td><code>type</code></td><td><code>string</code></td><td><p>The event type (e.g. <code>'click'</code>).</p>
 </td></tr>
@@ -13126,7 +13201,11 @@ the user prefers reduced motion.</p>
 </td></tr>
 <tr id="panoptions-duration"><td><code>duration</code></td><td><code>number</code></td><td><code>0.25</code></td><td><p>Duration of animated panning, in seconds.</p>
 </td></tr>
-<tr id="panoptions-easelinearity"><td><code>easeLinearity</code></td><td><code>number</code></td><td><code>0.25</code></td><td><p>The curvature factor of panning animation
+<tr id="panoptions-maxduration"><td><code>maxDuration</code></td><td><code>number</code></td><td></td><td><p>Maximum automatic flight duration, in seconds, for
+<code>flyTo</code> and <code>flyToBounds</code>. Flights that would take longer are sped up to fit. An
+explicit <code>duration</code> takes precedence.</p>
+</td></tr>
+<tr id="panoptions-easelinearity"><td><code>easeLinearity</code></td><td><code>number</code></td><td><code>0.5</code></td><td><p>The curvature factor of panning animation
 easing (third parameter of the <a href="https://cubic-bezier.com/">Cubic Bezier curve</a>).
 1.0 means linear animation, and the smaller this number, the more bowed the curve.</p>
 </td></tr>
@@ -13166,6 +13245,10 @@ specified, panning is animated, except for pans longer than half the map size wh
 the user prefers reduced motion.</p>
 </td></tr>
 <tr id="zoompanoptions-inherited-duration"><td><code>duration</code></td><td><code>number</code></td><td><p>Duration of animated panning, in seconds.</p>
+</td></tr>
+<tr id="zoompanoptions-inherited-maxduration"><td><code>maxDuration</code></td><td><code>number</code></td><td><p>Maximum automatic flight duration, in seconds, for
+<code>flyTo</code> and <code>flyToBounds</code>. Flights that would take longer are sped up to fit. An
+explicit <code>duration</code> takes precedence.</p>
 </td></tr>
 <tr id="zoompanoptions-inherited-easelinearity"><td><code>easeLinearity</code></td><td><code>number</code></td><td><p>The curvature factor of panning animation
 easing (third parameter of the <a href="https://cubic-bezier.com/">Cubic Bezier curve</a>).
@@ -13224,7 +13307,11 @@ the user prefers reduced motion.</p>
 </td></tr>
 <tr id="fitboundsoptions-inherited-duration"><td><code>duration</code></td><td><code>number</code></td><td><code>0.25</code></td><td><p>Duration of animated panning, in seconds.</p>
 </td></tr>
-<tr id="fitboundsoptions-inherited-easelinearity"><td><code>easeLinearity</code></td><td><code>number</code></td><td><code>0.25</code></td><td><p>The curvature factor of panning animation
+<tr id="fitboundsoptions-inherited-maxduration"><td><code>maxDuration</code></td><td><code>number</code></td><td></td><td><p>Maximum automatic flight duration, in seconds, for
+<code>flyTo</code> and <code>flyToBounds</code>. Flights that would take longer are sped up to fit. An
+explicit <code>duration</code> takes precedence.</p>
+</td></tr>
+<tr id="fitboundsoptions-inherited-easelinearity"><td><code>easeLinearity</code></td><td><code>number</code></td><td><code>0.5</code></td><td><p>The curvature factor of panning animation
 easing (third parameter of the <a href="https://cubic-bezier.com/">Cubic Bezier curve</a>).
 1.0 means linear animation, and the smaller this number, the more bowed the curve.</p>
 </td></tr>
@@ -13255,7 +13342,11 @@ the user prefers reduced motion.</p>
 </td></tr>
 <tr id="invalidatesizeoptions-inherited-duration"><td><code>duration</code></td><td><code>number</code></td><td><code>0.25</code></td><td><p>Duration of animated panning, in seconds.</p>
 </td></tr>
-<tr id="invalidatesizeoptions-inherited-easelinearity"><td><code>easeLinearity</code></td><td><code>number</code></td><td><code>0.25</code></td><td><p>The curvature factor of panning animation
+<tr id="invalidatesizeoptions-inherited-maxduration"><td><code>maxDuration</code></td><td><code>number</code></td><td></td><td><p>Maximum automatic flight duration, in seconds, for
+<code>flyTo</code> and <code>flyToBounds</code>. Flights that would take longer are sped up to fit. An
+explicit <code>duration</code> takes precedence.</p>
+</td></tr>
+<tr id="invalidatesizeoptions-inherited-easelinearity"><td><code>easeLinearity</code></td><td><code>number</code></td><td><code>0.5</code></td><td><p>The curvature factor of panning animation
 easing (third parameter of the <a href="https://cubic-bezier.com/">Cubic Bezier curve</a>).
 1.0 means linear animation, and the smaller this number, the more bowed the curve.</p>
 </td></tr>
