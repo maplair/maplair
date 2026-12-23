@@ -50,12 +50,17 @@ Ported from Leaflet (changes without author notice are by [@mourner](https://git
 * `getBoundsZoom()` doesn't snap one level too far with a fractional `zoomSnap` by [@farisbasha](https://github.com/farisbasha) in https://github.com/Leaflet/Leaflet/pull/10682
 * `locate({setView: true, maxZoom: 0})` respects `maxZoom: 0` by [@cangen185-sudo](https://github.com/cangen185-sudo) in https://github.com/Leaflet/Leaflet/pull/10695
 * `zoomlevelschange` fires when a layer only limits the minimum zoom by [@shreyanshj10](https://github.com/shreyanshj10) in https://github.com/Leaflet/Leaflet/pull/10690
+* The zoom is clamped to a layer `minZoom` of 0 by [@arnavsharma93](https://github.com/arnavsharma93) in https://github.com/Leaflet/Leaflet/pull/10748
+* Box zoom ignores slight pointer movement during a Shift-click by [@shahdevansh](https://github.com/shahdevansh) in https://github.com/Leaflet/Leaflet/pull/10722
 * TileLayer: `zoomReverse` tile URLs stay in range with `detectRetina` by [@kohjunhao](https://github.com/kohjunhao) in https://github.com/Leaflet/Leaflet/pull/10714
 * GeoJSON: `resetStyle()` restores the radius of circle markers by [@Alind1007](https://github.com/Alind1007) in https://github.com/Leaflet/Leaflet/pull/10706
+* GeoJSON: `resetStyle()` restores the hit area of Canvas lines by [@Alind1007](https://github.com/Alind1007) in https://github.com/Leaflet/Leaflet/pull/10713
 * Canvas: dash patterns with whitespace are handled by [@Alind1007](https://github.com/Alind1007) in https://github.com/Leaflet/Leaflet/pull/10712
+* SVG: the path stays valid when clearing a polygon with `noClip` by [@Alind1007](https://github.com/Alind1007) in https://github.com/Leaflet/Leaflet/pull/10723
 * GridLayer: reset the loading state when the layer is removed by [@Chen1098](https://github.com/Chen1098) in https://github.com/Leaflet/Leaflet/pull/10659
 * Path: `setStyle()`, `bringToFront()` and `bringToBack()` don't throw or redraw off the map by [@hkwongax](https://github.com/hkwongax) in https://github.com/Leaflet/Leaflet/pull/10664
 * Marker: `setIcon()` moves an open popup and a permanent tooltip by [@turalbabayev](https://github.com/turalbabayev) in https://github.com/Leaflet/Leaflet/pull/10675
+* Tooltip: the tooltip of a group closes when the MultiPoint it is open on is cleared by [@cangen185-sudo](https://github.com/cangen185-sudo) in https://github.com/Leaflet/Leaflet/pull/10696
 * Circle stays round when moved to a map with a non-Earth CRS by [@manch1915](https://github.com/manch1915) in https://github.com/Leaflet/Leaflet/pull/10681
 
 #### 📝 Docs
@@ -63,6 +68,7 @@ Ported from Leaflet (changes without author notice are by [@mourner](https://git
 * The optional coordinates of `LocationEvent` are left out when the device doesn't report them by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10667
 * The `easeLinearity` default of panning is 0.5 by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10669
 * The map panes tutorial uses the Carto key for its labels layer by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10677, and the quick start guide reuses its standalone popup by [@ogchicken](https://github.com/ogchicken) in https://github.com/Leaflet/Leaflet/pull/10678
+* The `coords.z` of tile events is the zoom of the layer's grid, which can differ from the one in the tile URL by [@Alind1007](https://github.com/Alind1007) in https://github.com/Leaflet/Leaflet/pull/10726
 
 ## 4.9.0 (2026-12-04)
 
