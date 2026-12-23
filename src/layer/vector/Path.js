@@ -122,9 +122,7 @@ export class Path extends Layer {
 		Util.setOptions(this, style);
 		if (this._map) {
 			this._renderer._updateStyle(this);
-			if (style && (Object.hasOwn(style, 'weight') || Object.hasOwn(style, 'stroke'))) {
-				this._updateBounds();
-			}
+			this._updateBounds();
 		}
 		return this;
 	}
