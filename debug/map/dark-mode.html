@@ -90,14 +90,14 @@
 			new LayersControl({OpenStreetMap: osm}, overlays, {collapsed: false}).addTo(map);
 
 			const mapEl = document.getElementById('map');
-			for (const radio of document.querySelectorAll('[name="scheme"]')) {
+			for (const radio of /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('[name="scheme"]'))) {
 				radio.addEventListener('change', () => { mapEl.dataset.scheme = radio.value; });
 			}
 			document.getElementById('pageDark').addEventListener('change', (e) => {
-				document.documentElement.style.colorScheme = e.target.checked ? 'dark' : '';
+				document.documentElement.style.colorScheme = /** @type {HTMLInputElement} */ (e.target).checked ? 'dark' : '';
 			});
 			document.getElementById('dimTiles').addEventListener('change', (e) => {
-				mapEl.toggleAttribute('data-dim-tiles', e.target.checked);
+				mapEl.toggleAttribute('data-dim-tiles', /** @type {HTMLInputElement} */ (e.target).checked);
 			});
 		</script>
 	</body>
