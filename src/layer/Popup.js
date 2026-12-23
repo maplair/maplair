@@ -58,6 +58,11 @@ import {I18n} from '../core/I18n.js';
  * popups to close when user clicks the map.
  */
 
+// Whether clicking the layer again closes its popup, see the layer option `togglePopupOnClick`
+function togglesPopupOnClick(layer) {
+	return layer.options.togglePopupOnClick ?? layer._togglesPopupOnClick();
+}
+
 /**
  * Methods of `MaplairMap` for popups.
  * @lends MaplairMap.prototype
@@ -66,11 +71,6 @@ import {I18n} from '../core/I18n.js';
  * @fires MaplairMap#autopanstart {MaplairEvent} Fired when the map starts autopanning
  * when opening a popup.
  */
-// Whether clicking the layer again closes its popup, see the layer option `togglePopupOnClick`
-function togglesPopupOnClick(layer) {
-	return layer.options.togglePopupOnClick ?? layer._togglesPopupOnClick();
-}
-
 const mapPopupMethods = {
 	/**
 	 * Opens the specified popup while closing the previously opened (to make sure only
