@@ -6,6 +6,7 @@ import {appendHTML, builtinHTML} from '../dom/TrustedHTML.js';
 import {I18n} from '../core/I18n.js';
 /** @import {ControlOptions} from './Control.js' */
 /** @import {MaplairMap} from '../map/Map.js' */
+/** @import {TrustedHTML} from '../dom/TrustedHTML.js' */
 
 const mapleLeaf = '<span aria-hidden="true" class="maplair-attribution-leaf">&#x1F341;</span>';
 

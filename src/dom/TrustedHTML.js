@@ -3,6 +3,11 @@
 // Policy with `trusted-types maplair`. The policy only passes the markup registered here, so it can't be misused to
 // pass other HTML. Not exported by Maplair: HTML of the user is the user's, as a string or `TrustedHTML`.
 
+/**
+ * The global `TrustedHTML`, where the DOM types of TypeScript or `@types/trusted-types` declare it.
+ * @typedef {Window & typeof globalThis extends {TrustedHTML: {prototype: infer T}} ? T : never} TrustedHTML
+ */
+
 const builtins = new Set();
 let policy;
 

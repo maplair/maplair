@@ -3,6 +3,7 @@ import * as Util from '../core/Util.js';
 /** @import {MaplairMap} from '../map/Map.js' */
 /** @import {LayerGroup} from './LayerGroup.js' */
 /** @import {EventListener, MaplairEvent, MaplairPointerEvent, LayerEvent} from '../core/Events.js' */
+/** @import {TrustedHTML} from '../dom/TrustedHTML.js' */
 
 /**
  * Options of `Layer`, inherited by all layers.
