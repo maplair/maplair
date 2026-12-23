@@ -11,12 +11,18 @@ Maplair Changelog
 
 #### ❇️ New Features
 
+* `VectorTileLayer` draws Mapbox Vector Tiles on canvas, styled by a function of the feature, from a URL template or a `loadTile` function, e.g. a PMTiles archive (optional module `maplair/vector-tiles`)
+* `LocateControl`, a button showing and following the user's position with its accuracy, also as `<maplair-locate-control>`
+* `map.getLayersAt()` returns all interactive layers at a point, topmost first
+* `loadTile` option of `TileLayer` to load tiles from a custom source, e.g. a PMTiles archive
+* `blendMode` option and `setBlendMode()` of `GridLayer` and `ImageOverlay`, e.g. `'multiply'` to blend a layer with those below it
 * Works on pages enforcing Trusted Types: Maplair's own markup, like the icons of its controls, goes through its `maplair` policy (allowed with `trusted-types maplair` in the Content Security Policy), and attributions can be `TrustedHTML`
 * Web components: moving an element with `moveBefore()` keeps its instance, e.g. the view of a map; elements match `:state(ready)` once created
 * `<maplair-map pick>`: Enter on the focused map picks its center, and a disabled `<fieldset>` disables the picker
 
 #### 🐞 Bugfixes
 
+* The type declarations and the API reference include `map.openPopup()` and `map.closePopup()` again
 * `<maplair-map hidden>` is hidden
 * `<maplair-map>` is sized by `maplair.css`, so the page doesn't shift when the script loads
 * `<maplair-map pick value="…">` shows the marker of its initial location
