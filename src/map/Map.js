@@ -2043,9 +2043,9 @@ export class MaplairMap extends Evented {
 	};
 
 	_canvasLayerAt(e, click) {
-		// skip events on interactive DOM layers and controls
+		// skip events on interactive DOM layers, controls and click-disabled elements (like popups)
 		for (let el = e.target; el !== this._container; el = el.parentNode) {
-			if (!el || el === this._controlContainer || this._targets[Util.stamp(el)]) { return; }
+			if (!el || el === this._controlContainer || el['_maplair_disable_click'] || this._targets[Util.stamp(el)]) { return; }
 		}
 		for (const renderer of this._canvases) {
 			const layer = renderer._layerAt(e, click);

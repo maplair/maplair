@@ -1,5 +1,5 @@
 import {expect, vi} from 'vite-plus/test';
-import {Canvas, Circle, CircleMarker, DomEvent, LayerGroup, MaplairMap, Marker, Polygon, Polyline, SVG, Util} from 'maplair';
+import {Canvas, Circle, CircleMarker, DomEvent, LayerGroup, MaplairMap, Marker, Polygon, Polyline, Popup, SVG, Util} from 'maplair';
 import UIEventSimulator from 'ui-event-simulator';
 import {createContainer, removeMapContainer, Finger} from '../../SpecHelper.js';
 
@@ -227,6 +227,53 @@ describe('Canvas', () => {
 			UIEventSimulator.fireAt('pointermove', 150, 148);
 			expect(outSpy).toHaveBeenCalledOnce();
 			expect(markerSpy).not.toHaveBeenCalled();
+			expect(map.getContainer().classList.contains('maplair-interactive')).to.be.false;
+		});
+
+		it('does not hit canvas layers through an open popup', () => {
+			const overSpy = vi.fn(), moveSpy = vi.fn(), outSpy = vi.fn(), upSpy = vi.fn();
+			layer.bindTooltip('Tooltip').on({pointerover: overSpy, pointermove: moveSpy, pointerout: outSpy, pointerup: upSpy});
+
+			const popup = new Popup({autoPan: false}).setLatLng(p2ll(50, 90)).setContent('Popup content').openOn(map);
+			const rect = popup.getElement().querySelector('.maplair-popup-content-wrapper').getBoundingClientRect();
+			const px = Math.round(rect.left + rect.width / 2), py = Math.round(rect.top + rect.height / 2);
+			expect(layer._containsPoint(map.containerPointToLayerPoint([px, py]))).to.be.true;
+
+			// hover the canvas polygon below the popup
+			UIEventSimulator.fireAt('pointermove', 50, 95);
+			expect(overSpy).toHaveBeenCalledOnce();
+			expect(moveSpy).toHaveBeenCalledOnce();
+			expect(layer.isTooltipOpen()).to.be.true;
+			expect(map.getContainer().classList.contains('maplair-interactive')).to.be.true;
+
+			// move onto the popup covering the polygon
+			UIEventSimulator.fireAt('pointermove', px, py);
+			expect(outSpy).toHaveBeenCalledOnce();
+			expect(moveSpy).toHaveBeenCalledOnce();
+			expect(layer.isTooltipOpen()).to.be.false;
+			expect(map.getContainer().classList.contains('maplair-interactive')).to.be.false;
+
+			// further pointer movement and release inside the popup stay off the canvas polygon
+			UIEventSimulator.fireAt('pointermove', px + 1, py);
+			UIEventSimulator.fireAt('pointerup', px + 1, py);
+			expect(overSpy).toHaveBeenCalledOnce();
+			expect(moveSpy).toHaveBeenCalledOnce();
+			expect(upSpy).not.toHaveBeenCalled();
+			expect(layer.isTooltipOpen()).to.be.false;
+		});
+
+		it('does not hit canvas layers through click-disabled elements', () => {
+			const spy = vi.fn();
+			layer.on('pointerover pointermove pointerup', spy);
+
+			const overlay = document.createElement('div');
+			Object.assign(overlay.style, {position: 'absolute', left: '10px', top: '10px', width: '40px', height: '40px', zIndex: '500'});
+			DomEvent.disableClickPropagation(overlay);
+			map.getContainer().append(overlay);
+
+			UIEventSimulator.fireAt('pointermove', 30, 30);
+			UIEventSimulator.fireAt('pointerup', 30, 30);
+			expect(spy).not.toHaveBeenCalled();
 			expect(map.getContainer().classList.contains('maplair-interactive')).to.be.false;
 		});
 
