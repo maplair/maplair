@@ -77,10 +77,10 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
-          key: pw-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          key: pw-${{ runner.os }}-${{ env.TEST_BROWSER }}-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Playwright browser
-        run: vp exec playwright install "$TEST_BROWSER"
+        run: vp exec playwright install $PLAYWRIGHT_INSTALL_FLAGS "$TEST_BROWSER"
         shell: bash
 
       - run: vp test run
@@ -93,12 +93,14 @@ jobs:
       TEST_BROWSER: firefox
     steps: *test-steps
 
+  # on Linux, as macOS runners are scarce: jobs waiting for one time out, which blocks releases
   test-webkit:
     name: test (webkit)
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       TEST_BROWSER: webkit
+      PLAYWRIGHT_INSTALL_FLAGS: --with-deps # libraries missing on the runner
     steps: *test-steps
 
   test-windows:
