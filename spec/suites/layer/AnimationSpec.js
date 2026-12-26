@@ -179,7 +179,11 @@ describe('Animated markers and paths', () => {
 			expect(redraw).not.toHaveBeenCalled();
 
 			container.style.top = '0';
-			await vi.waitFor(() => expect(redraw).toHaveBeenCalled(), {timeout: 2000});
+			await vi.waitFor(() => {
+				// headless WebKit on Linux only renders, and notifies the observer, when a frame is requested
+				requestAnimationFrame(() => {});
+				expect(redraw).toHaveBeenCalled();
+			}, {timeout: 2000});
 		});
 	});
 });
