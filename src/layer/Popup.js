@@ -525,13 +525,13 @@ export class Popup extends DivOverlay {
 		style.maxWidth = `${this.options.maxWidth}px`;
 		style.minWidth = `${this.options.minWidth}px`;
 
-		style.height = '';
+		style.maxHeight = '';
 
 		// only measure the height of the content (forcing a layout) if needed
 		const maxHeight = this.options.maxHeight,
 		scrolled = !!maxHeight && container.offsetHeight > maxHeight;
 		if (scrolled) {
-			style.height = `${maxHeight}px`;
+			style.maxHeight = `${maxHeight}px`;
 		}
 		container.classList.toggle('maplair-popup-scrolled', scrolled);
 
