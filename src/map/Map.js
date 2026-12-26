@@ -502,6 +502,7 @@ export class MaplairMap extends Evented {
 	 * @returns {this}
 	 */
 	setZoomAround(latlng, zoom, options) {
+		zoom = this._limitZoom(zoom);
 		// work in unrounded projected coordinates so that zooming back and forth around the same point
 		// doesn't accumulate pixel rounding errors (amplified by the zoom scale) and drift the view;
 		// a pixel offset goes through layer points, which account for a rotation of the map
