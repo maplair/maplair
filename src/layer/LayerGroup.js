@@ -188,8 +188,9 @@ export class LayerGroup extends Layer {
 	/**
 	 * Coordinates values are rounded with [`formatNum`](#util-formatnum) to the
 	 * given `precision`. Returns a [`GeoJSON`](https://en.wikipedia.org/wiki/GeoJSON)
-	 * representation of the layer group (as a GeoJSON `FeatureCollection`,
-	 * `GeometryCollection`, or `MultiPoint`).
+	 * representation of the layer group as a `FeatureCollection` by default. A group
+	 * representing an individual `MultiPoint` or `GeometryCollection` feature in a
+	 * [`GeoJSON`](#geojson) layer returns a `Feature` with that geometry type instead.
 	 * @param {number|false} [precision]
 	 * @returns {Feature|FeatureCollection}
 	 */
