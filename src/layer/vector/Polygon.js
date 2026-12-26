@@ -87,7 +87,8 @@ export class Polygon extends Polyline {
 	}
 
 	/**
-	 * Returns the center ([centroid](http://en.wikipedia.org/wiki/Centroid)) of the Polygon.
+	 * Returns the center ([centroid](http://en.wikipedia.org/wiki/Centroid)) of the Polygon's outer ring.
+	 * Holes are ignored, and a multi-polygon uses only its first polygon.
 	 * @returns {LatLng}
 	 */
 	getCenter() {

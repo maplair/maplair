@@ -138,6 +138,7 @@ export class Polyline extends Path {
 
 	/**
 	 * Returns the center ([centroid](https://en.wikipedia.org/wiki/Centroid)) of the polyline.
+	 * A multi-polyline uses only its first line.
 	 * @returns {LatLng}
 	 */
 	getCenter() {
