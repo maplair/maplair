@@ -3,6 +3,26 @@ Maplair Changelog
 
 (all changes of Leaflet without author notice are by [@mourner](https://github.com/mourner))
 
+## Unreleased
+
+### Leaflet, since 4.10.0
+
+Ported from Leaflet (changes without author notice are by [@mourner](https://github.com/mourner))
+
+#### 🐞 Bugfixes
+
+* Dragging keeps the viewport inside solid `maxBounds` (`maxBoundsViscosity: 1`) by [@archit15singh](https://github.com/archit15singh) in https://github.com/Leaflet/Leaflet/pull/10767
+* A click on the map no longer aborts a `flyTo()` by [@Enesuygurs](https://github.com/Enesuygurs) in https://github.com/Leaflet/Leaflet/pull/10757
+* `setZoomAround()` keeps the point still when the zoom is limited or snapped, e.g. on a double click at the maximum zoom by [@DaniilPak](https://github.com/DaniilPak) in https://github.com/Leaflet/Leaflet/pull/10771
+* Popup: shrinks when its content gets shorter after reaching `maxHeight` by [@archit15singh](https://github.com/archit15singh) in https://github.com/Leaflet/Leaflet/pull/10768
+* Marker: the stacking order is updated while dragging by [@bytewhisker](https://github.com/bytewhisker) in https://github.com/Leaflet/Leaflet/pull/10778
+* Canvas: layers don't get pointer events through popups and other elements with disabled click propagation by [@estevecastells](https://github.com/estevecastells) in https://github.com/Leaflet/Leaflet/pull/10782
+
+#### 📝 Docs
+
+* `getCenter()` of multi-polygons and multi-polylines uses only their first part by [@thejesh23](https://github.com/thejesh23) in https://github.com/Leaflet/Leaflet/pull/10772
+* The GeoJSON types returned by `toGeoJSON()` of a LayerGroup are clarified by [@Alind1007](https://github.com/Alind1007) in https://github.com/Leaflet/Leaflet/pull/10777
+
 ## 4.10.0 (2026-12-23)
 
 ### Maplair
