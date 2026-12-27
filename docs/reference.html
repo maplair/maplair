@@ -4331,7 +4331,8 @@ multi-polyline.</p>
 <tr id="polyline-closestlayerpoint"><td><code>closestLayerPoint(p: <a href="#pointexpression">PointExpression</a>)</code></td><td><code>(<a href="#point">Point</a> &amp; { distance: number; }) | null</code></td><td><p>Returns the point closest to <code>p</code> on the Polyline, with its <code>distance</code> to <code>p</code> in
 pixels, or <code>null</code> if the polyline is not visible.</p>
 </td></tr>
-<tr id="polyline-getcenter"><td><code>getCenter()</code></td><td><code><a href="#latlng">LatLng</a></code></td><td><p>Returns the center (<a href="https://en.wikipedia.org/wiki/Centroid">centroid</a>) of the polyline.</p>
+<tr id="polyline-getcenter"><td><code>getCenter()</code></td><td><code><a href="#latlng">LatLng</a></code></td><td><p>Returns the center (<a href="https://en.wikipedia.org/wiki/Centroid">centroid</a>) of the polyline.
+A multi-polyline uses only its first line.</p>
 </td></tr>
 <tr id="polyline-getbounds"><td><code>getBounds()</code></td><td><code><a href="#latlngbounds">LatLngBounds</a></code></td><td><p>Returns the <a href="#latlngbounds"><code>LatLngBounds</code></a> of the path.</p>
 </td></tr>
@@ -4643,7 +4644,8 @@ multi-polyline.</p>
 <tr id="polygon-inherited-closestlayerpoint"><td><code>closestLayerPoint(p: <a href="#pointexpression">PointExpression</a>)</code></td><td><code>(<a href="#point">Point</a> &amp; { distance: number; }) | null</code></td><td><p>Returns the point closest to <code>p</code> on the Polyline, with its <code>distance</code> to <code>p</code> in
 pixels, or <code>null</code> if the polyline is not visible.</p>
 </td></tr>
-<tr id="polygon-inherited-getcenter"><td><code>getCenter()</code></td><td><code><a href="#latlng">LatLng</a></code></td><td><p>Returns the center (<a href="https://en.wikipedia.org/wiki/Centroid">centroid</a>) of the polyline.</p>
+<tr id="polygon-inherited-getcenter"><td><code>getCenter()</code></td><td><code><a href="#latlng">LatLng</a></code></td><td><p>Returns the center (<a href="https://en.wikipedia.org/wiki/Centroid">centroid</a>) of the polyline.
+A multi-polyline uses only its first line.</p>
 </td></tr>
 <tr id="polygon-inherited-getbounds"><td><code>getBounds()</code></td><td><code><a href="#latlngbounds">LatLngBounds</a></code></td><td><p>Returns the <a href="#latlngbounds"><code>LatLngBounds</code></a> of the path.</p>
 </td></tr>
@@ -4846,7 +4848,8 @@ multi-polyline.</p>
 <tr id="rectangle-inherited-closestlayerpoint"><td><code>closestLayerPoint(p: <a href="#pointexpression">PointExpression</a>)</code></td><td><code>(<a href="#point">Point</a> &amp; { distance: number; }) | null</code></td><td><p>Returns the point closest to <code>p</code> on the Polyline, with its <code>distance</code> to <code>p</code> in
 pixels, or <code>null</code> if the polyline is not visible.</p>
 </td></tr>
-<tr id="rectangle-inherited-getcenter"><td><code>getCenter()</code></td><td><code><a href="#latlng">LatLng</a></code></td><td><p>Returns the center (<a href="https://en.wikipedia.org/wiki/Centroid">centroid</a>) of the polyline.</p>
+<tr id="rectangle-inherited-getcenter"><td><code>getCenter()</code></td><td><code><a href="#latlng">LatLng</a></code></td><td><p>Returns the center (<a href="https://en.wikipedia.org/wiki/Centroid">centroid</a>) of the polyline.
+A multi-polyline uses only its first line.</p>
 </td></tr>
 <tr id="rectangle-inherited-getbounds"><td><code>getBounds()</code></td><td><code><a href="#latlngbounds">LatLngBounds</a></code></td><td><p>Returns the <a href="#latlngbounds"><code>LatLngBounds</code></a> of the path.</p>
 </td></tr>
@@ -5976,8 +5979,9 @@ iterator function.</p>
 </td></tr>
 <tr id="layergroup-togeojson"><td><code>toGeoJSON(precision?: number | false)</code></td><td><code>Feature | FeatureCollection</code></td><td><p>Coordinates values are rounded with <a href="#util-formatnum"><code>formatNum</code></a> to the
 given <code>precision</code>. Returns a <a href="https://en.wikipedia.org/wiki/GeoJSON"><code>GeoJSON</code></a>
-representation of the layer group (as a GeoJSON <code>FeatureCollection</code>,
-<code>GeometryCollection</code>, or <code>MultiPoint</code>).</p>
+representation of the layer group as a <code>FeatureCollection</code> by default. A group
+representing an individual <code>MultiPoint</code> or <code>GeometryCollection</code> feature in a
+<a href="#geojson"><code>GeoJSON</code></a> layer returns a <code>Feature</code> with that geometry type instead.</p>
 </td></tr></tbody></table></div>
 <details class="inherited"><summary>Methods inherited from <a href="#layer">Layer</a></summary><div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead><tbody><tr id="layergroup-inherited-addto"><td><code>addTo(map: <a href="#maplairmap">MaplairMap</a> | <a href="#layergroup">LayerGroup</a>)</code></td><td><code>this</code></td><td><p>Adds the layer to the given map or layer group.</p>
 </td></tr>
@@ -6179,8 +6183,9 @@ iterator function.</p>
 </td></tr>
 <tr id="featuregroup-inherited-togeojson"><td><code>toGeoJSON(precision?: number | false)</code></td><td><code>Feature | FeatureCollection</code></td><td><p>Coordinates values are rounded with <a href="#util-formatnum"><code>formatNum</code></a> to the
 given <code>precision</code>. Returns a <a href="https://en.wikipedia.org/wiki/GeoJSON"><code>GeoJSON</code></a>
-representation of the layer group (as a GeoJSON <code>FeatureCollection</code>,
-<code>GeometryCollection</code>, or <code>MultiPoint</code>).</p>
+representation of the layer group as a <code>FeatureCollection</code> by default. A group
+representing an individual <code>MultiPoint</code> or <code>GeometryCollection</code> feature in a
+<a href="#geojson"><code>GeoJSON</code></a> layer returns a <code>Feature</code> with that geometry type instead.</p>
 </td></tr></tbody></table></div></details>
 <details class="inherited"><summary>Methods inherited from <a href="#layer">Layer</a></summary><div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead><tbody><tr id="featuregroup-inherited-addto"><td><code>addTo(map: <a href="#maplairmap">MaplairMap</a> | <a href="#layergroup">LayerGroup</a>)</code></td><td><code>this</code></td><td><p>Adds the layer to the given map or layer group.</p>
 </td></tr>
@@ -6424,8 +6429,9 @@ iterator function.</p>
 </td></tr>
 <tr id="markerclustergroup-inherited-togeojson"><td><code>toGeoJSON(precision?: number | false)</code></td><td><code>Feature | FeatureCollection</code></td><td><p>Coordinates values are rounded with <a href="#util-formatnum"><code>formatNum</code></a> to the
 given <code>precision</code>. Returns a <a href="https://en.wikipedia.org/wiki/GeoJSON"><code>GeoJSON</code></a>
-representation of the layer group (as a GeoJSON <code>FeatureCollection</code>,
-<code>GeometryCollection</code>, or <code>MultiPoint</code>).</p>
+representation of the layer group as a <code>FeatureCollection</code> by default. A group
+representing an individual <code>MultiPoint</code> or <code>GeometryCollection</code> feature in a
+<a href="#geojson"><code>GeoJSON</code></a> layer returns a <code>Feature</code> with that geometry type instead.</p>
 </td></tr></tbody></table></div></details>
 <details class="inherited"><summary>Methods inherited from <a href="#layer">Layer</a></summary><div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead><tbody><tr id="markerclustergroup-inherited-addto"><td><code>addTo(map: <a href="#maplairmap">MaplairMap</a> | <a href="#layergroup">LayerGroup</a>)</code></td><td><code>this</code></td><td><p>Adds the layer to the given map or layer group.</p>
 </td></tr>
@@ -6717,8 +6723,9 @@ iterator function.</p>
 </td></tr>
 <tr id="geojson-inherited-togeojson"><td><code>toGeoJSON(precision?: number | false)</code></td><td><code>Feature | FeatureCollection</code></td><td><p>Coordinates values are rounded with <a href="#util-formatnum"><code>formatNum</code></a> to the
 given <code>precision</code>. Returns a <a href="https://en.wikipedia.org/wiki/GeoJSON"><code>GeoJSON</code></a>
-representation of the layer group (as a GeoJSON <code>FeatureCollection</code>,
-<code>GeometryCollection</code>, or <code>MultiPoint</code>).</p>
+representation of the layer group as a <code>FeatureCollection</code> by default. A group
+representing an individual <code>MultiPoint</code> or <code>GeometryCollection</code> feature in a
+<a href="#geojson"><code>GeoJSON</code></a> layer returns a <code>Feature</code> with that geometry type instead.</p>
 </td></tr></tbody></table></div></details>
 <details class="inherited"><summary>Methods inherited from <a href="#layer">Layer</a></summary><div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Description</th></tr></thead><tbody><tr id="geojson-inherited-addto"><td><code>addTo(map: <a href="#maplairmap">MaplairMap</a> | <a href="#layergroup">LayerGroup</a>)</code></td><td><code>this</code></td><td><p>Adds the layer to the given map or layer group.</p>
 </td></tr>
